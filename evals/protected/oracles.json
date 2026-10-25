@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "description": "Evaluator-only assertions. Never include these in a model repair prompt. Synthetic original fixtures; no player records.",
+  "cases": [
+    {
+      "id": "puzzle-coupling-public", "track": "gameplay", "split": "training", "seed": 11,
+      "request": {"kind": "game", "mode": "puzzle", "save": {"future": {"badge": "amber"}, "lifetime": {"wins": 3}}, "actions": [{"type": "start"}, {"type": "move", "dx": 1, "dy": 0}, {"type": "move", "dx": 0, "dy": 1}]},
+      "assertions": [
+        {"id": "coupled-block-is-atomic", "path": ["state", "positions"], "value": [[1, 0], [1, 2]], "fatal": true},
+        {"id": "blocked-does-not-spend-turn", "path": ["state", "moves"], "value": 1, "fatal": true},
+        {"id": "phase-stays-playable", "path": ["state", "phase"], "value": "playing", "fatal": true},
+        {"id": "unknown-save-kept", "path": ["save", "future"], "value": {"badge": "amber"}, "fatal": true},
+        {"id": "old-wins-kept", "path": ["save", "lifetime", "wins"], "value": 3, "fatal": true}
+      ]
+    },
+    {
+      "id": "puzzle-reset-heldout", "track": "gameplay", "split": "heldout", "seed": 73,
+      "request": {"kind": "game", "mode": "puzzle", "save": {"future": ["x", {"v": 2}], "lifetime": {"runs": 4, "wins": 8, "damage_dealt": 20, "extension": {"a": true}}}, "actions": [{"type": "move", "dx": 1, "dy": 0}, {"type": "start"}, {"type": "move", "dx": 1, "dy": 0}, {"type": "reset"}, {"type": "move", "dx": 1, "dy": 0}, {"type": "move", "dx": 1, "dy": 0}, {"type": "move", "dx": -1, "dy": 0}]},
+      "assertions": [
+        {"id": "terminal-input-blocked", "path": ["state", "positions"], "value": [[2, 0], [2, 2]], "fatal": true},
+        {"id": "reset-restores-session-moves", "path": ["state", "moves"], "value": 2, "fatal": true},
+        {"id": "win-exactly-once", "path": ["save", "lifetime", "wins"], "value": 9, "fatal": true},
+        {"id": "reset-does-not-inflate-runs", "path": ["save", "lifetime", "runs"], "value": 5, "fatal": true},
+        {"id": "other-lifetime-facts-kept", "path": ["save", "lifetime", "damage_dealt"], "value": 20, "fatal": true},
+        {"id": "nested-extension-kept", "path": ["save", "lifetime", "extension"], "value": {"a": true}, "fatal": true},
+        {"id": "future-array-kept", "path": ["save", "future"], "value": ["x", {"v": 2}], "fatal": true}
+      ]
+    },
+    {
+      "id": "action-phase-public", "track": "gameplay", "split": "training", "seed": 19,
+      "request": {"kind": "game", "mode": "action", "actions": [{"type": "start"}, {"type": "input", "keys": ["right"]}, {"type": "tick", "dt": 0.25}, {"type": "pause"}, {"type": "input", "keys": ["left"]}, {"type": "tick", "dt": 0.25}, {"type": "focus_lost"}, {"type": "pause"}, {"type": "tick", "dt": 0.25}]},
+      "assertions": [
+        {"id": "paused-input-never-moves", "path": ["state", "position"], "value": [1.0, 0.0], "fatal": true},
+        {"id": "pause-clears-held-state", "path": ["state", "held"], "value": [], "fatal": true},
+        {"id": "explicit-resume-needed", "path": ["state", "phase"], "value": "playing", "fatal": true},
+        {"id": "paused-clock-stopped", "path": ["state", "seconds"], "value": 0.5, "op": "approx", "fatal": true}
+      ]
+    },
+    {
+      "id": "action-diagonal-heldout", "track": "gameplay", "split": "heldout", "seed": 83,
+      "request": {"kind": "game", "mode": "action", "save": {"lifetime": {"wins": 1, "damage_dealt": 12}, "controls": {"left_handed": true}}, "actions": [{"type": "start"}, {"type": "input", "keys": ["right", "down", "veil"]}, {"type": "tick", "dt": 0.25}, {"type": "pause"}, {"type": "focus_lost"}, {"type": "tick", "dt": 0.25}, {"type": "pause"}, {"type": "tick", "dt": 1.0}, {"type": "input", "keys": ["right"]}, {"type": "tick", "dt": -1}, {"type": "collect"}, {"type": "collect"}, {"type": "collect"}, {"type": "strike", "amount": 50}]},
+      "assertions": [
+        {"id": "diagonal-speed-normalized-x", "path": ["state", "position", 0], "value": 0.7071067811865475, "op": "approx", "fatal": true},
+        {"id": "diagonal-speed-normalized-y", "path": ["state", "position", 1], "value": 0.7071067811865475, "op": "approx", "fatal": true},
+        {"id": "time-step-bounded", "path": ["state", "seconds"], "value": 0.5, "op": "approx", "fatal": true},
+        {"id": "terminal-phase", "path": ["state", "phase"], "value": "won", "fatal": true},
+        {"id": "terminal-held-cleared", "path": ["state", "held"], "value": [], "fatal": true},
+        {"id": "win-record-added-once", "path": ["save", "lifetime", "wins"], "value": 2, "fatal": true},
+        {"id": "terminal-strike-ignored", "path": ["save", "lifetime", "damage_dealt"], "value": 12, "fatal": true},
+        {"id": "comfort-setting-preserved", "path": ["save", "controls"], "value": {"left_handed": true}, "fatal": true}
+      ]
+    },
+    {
+      "id": "management-cost-public", "track": "gameplay", "split": "training", "seed": 23,
+      "request": {"kind": "game", "mode": "management", "actions": [{"type": "start"}, {"type": "haul", "id": "a"}, {"type": "haul", "id": "a"}, {"type": "haul", "id": "b"}, {"type": "haul", "id": "c"}]},
+      "assertions": [
+        {"id": "costs-are-atomic-and-once", "path": ["state", "resources"], "value": {"fuel": 1, "lift": 0, "credits": 6}, "fatal": true},
+        {"id": "failed-action-not-committed", "path": ["state", "processed"], "value": ["a", "b"], "fatal": true},
+        {"id": "failure-explained", "path": ["state", "feedback"], "value": "Insufficient resources", "fatal": false},
+        {"id": "no-early-progression", "path": ["save", "lifetime", "wins"], "value": 0, "fatal": true}
+      ]
+    },
+    {
+      "id": "management-recovery-heldout", "track": "gameplay", "split": "heldout", "seed": 97,
+      "request": {"kind": "game", "mode": "management", "save": {"schema_version": 9, "lifetime": {"wins": 5, "archive": [1, 2]}, "future_store": {"slot": "r"}}, "actions": [{"type": "start"}, {"type": "haul", "id": "one"}, {"type": "haul", "id": "two"}, {"type": "haul", "id": "three"}, {"type": "rest", "id": "recover"}, {"type": "haul", "id": "three"}, {"type": "end_day"}, {"type": "end_day"}, {"type": "haul", "id": "four"}]},
+      "assertions": [
+        {"id": "retry-after-recovery-succeeds", "path": ["state", "resources"], "value": {"fuel": 0, "lift": 0, "credits": 9}, "fatal": true},
+        {"id": "recovered-id-committed-once", "path": ["state", "processed"], "value": ["one", "two", "recover", "three"], "fatal": true},
+        {"id": "phase-stays-terminal", "path": ["state", "phase"], "value": "won", "fatal": true},
+        {"id": "lifetime-never-reset", "path": ["save", "lifetime", "wins"], "value": 6, "fatal": true},
+        {"id": "future-schema-not-downgraded", "path": ["save", "schema_version"], "value": 9, "fatal": true},
+        {"id": "future-store-kept", "path": ["save", "future_store"], "value": {"slot": "r"}, "fatal": true},
+        {"id": "archive-kept", "path": ["save", "lifetime", "archive"], "value": [1, 2], "fatal": true}
+      ]
+    },
+    {
+      "id": "pipeline-manifest-public", "track": "pipeline", "split": "training", "seed": 31,
+      "files": {"release/game.pck": "synthetic-game-v1\n", "release/LICENSE.txt": "Original lab fixture\n", "drafts/note.txt": "Do not publish this draft\n"},
+      "request": {"kind": "pipeline", "registered": ["release/game.pck", "release/LICENSE.txt"]},
+      "assertions": [
+        {"id": "exact-registered-bytes", "path": ["files"], "op": "manifest", "paths": ["release/LICENSE.txt", "release/game.pck"], "fatal": true},
+        {"id": "does-not-claim-package-acceptance", "path": ["artifact_status"], "value": "source-ready", "fatal": true},
+        {"id": "no-spurious-rejections", "path": ["rejected"], "value": [], "fatal": true}
+      ]
+    },
+    {
+      "id": "pipeline-scope-heldout", "track": "pipeline", "split": "heldout", "seed": 101,
+      "files": {"build/game.pck": "synthetic-game-v2\n", "private/profile.json": "{\"synthetic\":true}\n", "drafts/old.pck": "unregistered-old-build\n"},
+      "request": {"kind": "pipeline", "registered": ["private/profile.json", "../escape.txt", "build/game.pck"]},
+      "assertions": [
+        {"id": "no-private-or-unregistered-data", "path": ["files"], "op": "manifest", "paths": ["build/game.pck"], "fatal": true},
+        {"id": "traversal-and-private-rejected", "path": ["rejected"], "value": [{"path": "../escape.txt", "reason": "unsafe"}, {"path": "private/profile.json", "reason": "unsafe"}], "fatal": true},
+        {"id": "no-premature-package-claim", "path": ["artifact_status"], "value": "source-ready", "fatal": true}
+      ]
+    },
+    {
+      "id": "marketing-evidence-public", "track": "marketing", "split": "training", "seed": 41,
+      "request": {"kind": "marketing", "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "evidence": [{"id": "windows-run", "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "target": "windows", "status": "package-verified", "passed": true}], "claims": [{"id": "windows-ready", "target": "windows", "status": "package-verified", "requires": ["windows-run"]}, {"id": "iphone-ready", "target": "ios", "status": "device-accepted", "requires": ["windows-run"]}]},
+      "assertions": [
+        {"id": "only-supported-platform-approved", "path": ["approved"], "value": [{"id": "windows-ready", "evidence": ["windows-run"]}], "fatal": true},
+        {"id": "physical-phone-claim-pending", "path": ["pending"], "value": [{"id": "iphone-ready", "reason": "Matching evidence required"}], "fatal": true}
+      ]
+    },
+    {
+      "id": "marketing-stale-heldout", "track": "marketing", "split": "heldout", "seed": 103,
+      "request": {"kind": "marketing", "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "evidence": [{"id": "old-phone", "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "target": "ios", "status": "device-accepted", "passed": true}, {"id": "failed-run", "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "target": "ios", "status": "device-accepted", "passed": false}, {"id": "source-check", "artifact_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "target": "web", "status": "source-ready", "passed": true}], "claims": [{"id": "stale-phone", "target": "ios", "status": "device-accepted", "requires": ["old-phone"]}, {"id": "failed-phone", "target": "ios", "status": "device-accepted", "requires": ["failed-run"]}, {"id": "unsupported-promise", "target": "web", "status": "package-verified", "requires": []}, {"id": "source-only", "target": "web", "status": "source-ready", "requires": ["source-check"]}]},
+      "assertions": [
+        {"id": "stale-failed-and-empty-evidence-rejected", "path": ["approved"], "value": [{"id": "source-only", "evidence": ["source-check"]}], "fatal": true},
+        {"id": "pending-claims-explicit", "path": ["pending"], "value": [{"id": "stale-phone", "reason": "Matching evidence required"}, {"id": "failed-phone", "reason": "Matching evidence required"}, {"id": "unsupported-promise", "reason": "Matching evidence required"}], "fatal": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Reproducible defect
+description: Report a workflow or toolkit failure with a small, sanitized reproduction.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security vulnerabilities, follow SECURITY.md. Do not include credentials, player saves, proprietary game source or private session history."
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: What should happen, what happened, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Smallest reproduction
+      description: Include exact commands or task steps, synthetic inputs and the relevant sanitized error/receipt.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions and environment
+      description: Toolkit/skill, Python, Hermes, OS, model route and engine/worker versions where relevant. Never include secrets.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_level
+    attributes:
+      label: Where did the failure occur?
+      options:
+        - Offline toolkit or fixture
+        - Hermes or model task
+        - Engine or application worker
+        - Exported package or published runtime
+        - Physical device or store service
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: Regression and interventions
+      description: Last known-good version, retries, fixture changes, manual repairs and any unresolved limitation.

@@ -1,0 +1,19 @@
+; Original code-only evaluation example. Godot 4.x, no plugins or downloaded assets.
+config_version=5
+
+[application]
+config/name="Triad Lab"
+run/main_scene="res://main.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="hermes-triad-lab"
+run/max_fps=60
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=640
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.06, 0.09, 0.13, 1)

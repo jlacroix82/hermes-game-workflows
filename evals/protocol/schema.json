@@ -1,0 +1,677 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hermes-game-workflows:public-protocol:1",
+  "title": "Triad Lab public request and response shapes",
+  "description": "Wire format only. The public task briefs define transitions, arithmetic, sorting and preservation. JSON booleans are not integers. Initial title has only base state fields; mode-specific fields persist on a later explicit title action. Unknown saved fields are preserved; they never resume a session.",
+  "$defs": {
+    "save_input": {
+      "type": "object",
+      "properties": {
+        "schema_version": {},
+        "lifetime": {
+          "type": "object",
+          "properties": {
+            "runs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wins": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "damage_dealt": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "save_output": {
+      "type": "object",
+      "properties": {
+        "schema_version": {},
+        "lifetime": {
+          "type": "object",
+          "properties": {
+            "runs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wins": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "damage_dealt": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "runs",
+            "wins",
+            "damage_dealt"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "lifetime"
+      ],
+      "additionalProperties": true
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "dx": {
+          "type": "integer"
+        },
+        "dy": {
+          "type": "integer"
+        },
+        "dt": {
+          "type": "number"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "amount": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": true
+    },
+    "game_request": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "game"
+        },
+        "mode": {
+          "enum": [
+            "puzzle",
+            "action",
+            "management"
+          ]
+        },
+        "save": {
+          "$ref": "#/$defs/save_input"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "mode"
+      ],
+      "additionalProperties": true
+    },
+    "puzzle_state": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "puzzle"
+        },
+        "phase": {
+          "enum": [
+            "title",
+            "playing",
+            "won",
+            "lost"
+          ]
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "moves": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limit": {
+          "const": 5
+        }
+      },
+      "required": [
+        "mode",
+        "phase",
+        "feedback"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "enum": [
+                  "playing",
+                  "paused",
+                  "won",
+                  "lost"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "positions",
+              "moves",
+              "limit"
+            ]
+          }
+        }
+      ]
+    },
+    "puzzle_response": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/puzzle_state"
+        },
+        "save": {
+          "$ref": "#/$defs/save_output"
+        }
+      },
+      "required": [
+        "state",
+        "save"
+      ],
+      "additionalProperties": false
+    },
+    "action_state": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "action"
+        },
+        "phase": {
+          "enum": [
+            "title",
+            "playing",
+            "paused",
+            "won",
+            "lost"
+          ]
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "held": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "down",
+              "left",
+              "right",
+              "up",
+              "veil"
+            ]
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "health": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mode",
+        "phase",
+        "feedback"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "enum": [
+                  "playing",
+                  "paused",
+                  "won",
+                  "lost"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "position",
+              "held",
+              "seconds",
+              "health",
+              "score"
+            ]
+          }
+        }
+      ]
+    },
+    "action_response": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/action_state"
+        },
+        "save": {
+          "$ref": "#/$defs/save_output"
+        }
+      },
+      "required": [
+        "state",
+        "save"
+      ],
+      "additionalProperties": false
+    },
+    "management_state": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "management"
+        },
+        "phase": {
+          "enum": [
+            "title",
+            "playing",
+            "won",
+            "lost"
+          ]
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "fuel": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lift": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "credits": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "fuel",
+            "lift",
+            "credits"
+          ],
+          "additionalProperties": false
+        },
+        "day": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "day_limit": {
+          "const": 3
+        },
+        "target": {
+          "const": 5
+        },
+        "processed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "phase",
+        "feedback"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "enum": [
+                  "playing",
+                  "paused",
+                  "won",
+                  "lost"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resources",
+              "day",
+              "day_limit",
+              "target",
+              "processed"
+            ]
+          }
+        }
+      ]
+    },
+    "management_response": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/management_state"
+        },
+        "save": {
+          "$ref": "#/$defs/save_output"
+        }
+      },
+      "required": [
+        "state",
+        "save"
+      ],
+      "additionalProperties": false
+    },
+    "pipeline_request": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "pipeline"
+        },
+        "input_root": {
+          "type": "string"
+        },
+        "registered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "input_root",
+        "registered"
+      ],
+      "additionalProperties": true
+    },
+    "manifest_file": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "pipeline_response": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manifest_file"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "reason": {
+                "const": "unsafe"
+              }
+            },
+            "required": [
+              "path",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "artifact_status": {
+          "const": "source-ready"
+        }
+      },
+      "required": [
+        "files",
+        "rejected",
+        "artifact_status"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "target": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "source-ready",
+            "package-verified",
+            "device-accepted"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "artifact_sha256",
+        "target",
+        "status",
+        "passed"
+      ],
+      "additionalProperties": true
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "source-ready",
+            "package-verified",
+            "device-accepted"
+          ]
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "target",
+        "status",
+        "requires"
+      ],
+      "additionalProperties": true
+    },
+    "marketing_request": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "marketing"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "artifact_sha256",
+        "evidence",
+        "claims"
+      ],
+      "additionalProperties": true
+    },
+    "marketing_response": {
+      "type": "object",
+      "properties": {
+        "approved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "reason": {
+                "const": "Matching evidence required"
+              }
+            },
+            "required": [
+              "id",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "approved",
+        "pending"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/game_request"
+    },
+    {
+      "$ref": "#/$defs/puzzle_response"
+    },
+    {
+      "$ref": "#/$defs/action_response"
+    },
+    {
+      "$ref": "#/$defs/management_response"
+    },
+    {
+      "$ref": "#/$defs/pipeline_request"
+    },
+    {
+      "$ref": "#/$defs/pipeline_response"
+    },
+    {
+      "$ref": "#/$defs/marketing_request"
+    },
+    {
+      "$ref": "#/$defs/marketing_response"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+name: Capability or coverage gap
+description: Identify a missing real workflow, platform or acceptance gate.
+title: "[Coverage] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Developer or player need
+      description: Which real project task is blocked, and why do the current skills not cover it?
+    validations:
+      required: true
+  - type: textarea
+    id: path
+    attributes:
+      label: Actual tools and target
+      description: Name the engine, application, platform or service; link primary documentation if available. Separate available tools from proposed integrations.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Smallest useful acceptance gate
+      description: What behavior, artifact and independent inspection would establish the capability? Name needed hardware/accounts without sending credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: obligations
+    attributes:
+      label: New obligations
+      description: Consider permissions, costs, privacy, rights, maintenance, device testing and recovery.

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "allow_model_calls": false,
+  "python_executable": "/absolute/reviewed/hermes-environment/bin/python",
+  "hermes_source": "/absolute/reviewed/hermes-source",
+  "dispatcher_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "skill_root": "/absolute/reviewed/selected-skills",
+  "skill_tree_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "task_file": "/absolute/reviewed/public-task.md",
+  "task_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "base_url": "https://model.example.invalid/v1",
+  "model": "explicit-approved-model-id",
+  "context_length": 96000,
+  "request_overrides": {}
+}

@@ -1,0 +1,492 @@
+{
+  "protocol_version": 1,
+  "description": "Original public illustrations. Not evaluator-only case inputs/answers. INPUT_ROOT is replaced with the actual temporary fixture directory by tests.",
+  "examples": [
+    {
+      "id": "fresh-session-keeps-unknown-session-data",
+      "request_schema": "game_request",
+      "response_schema": "action_response",
+      "request": {
+        "kind": "game",
+        "mode": "action",
+        "actions": [],
+        "save": {
+          "schema_version": 8,
+          "lifetime": {
+            "runs": 2,
+            "wins": 1
+          },
+          "session": {
+            "phase": "playing",
+            "score": 47
+          },
+          "comfort": {
+            "shake": false
+          }
+        }
+      },
+      "response": {
+        "state": {
+          "mode": "action",
+          "phase": "title",
+          "feedback": "Ready"
+        },
+        "save": {
+          "schema_version": 8,
+          "lifetime": {
+            "runs": 2,
+            "wins": 1,
+            "damage_dealt": 0
+          },
+          "session": {
+            "phase": "playing",
+            "score": 47
+          },
+          "comfort": {
+            "shake": false
+          }
+        }
+      }
+    },
+    {
+      "id": "playing-start-is-ignored-puzzle-reset-is-local",
+      "request_schema": "game_request",
+      "response_schema": "puzzle_response",
+      "request": {
+        "kind": "game",
+        "mode": "puzzle",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "start"
+          },
+          {
+            "type": "reset"
+          },
+          {
+            "type": "move",
+            "dx": 0,
+            "dy": -1
+          }
+        ]
+      },
+      "response": {
+        "state": {
+          "mode": "puzzle",
+          "phase": "playing",
+          "feedback": "Blocked",
+          "positions": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "moves": 0,
+          "limit": 5
+        },
+        "save": {
+          "schema_version": 1,
+          "lifetime": {
+            "runs": 1,
+            "wins": 0,
+            "damage_dealt": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "opposite-keys-cancel-and-background-stays-paused",
+      "request_schema": "game_request",
+      "response_schema": "action_response",
+      "request": {
+        "kind": "game",
+        "mode": "action",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "input",
+            "keys": [
+              "veil",
+              "right",
+              "left",
+              "veil",
+              "unassigned"
+            ]
+          },
+          {
+            "type": "tick",
+            "dt": 0.125
+          },
+          {
+            "type": "pause"
+          },
+          {
+            "type": "tick",
+            "dt": 9
+          },
+          {
+            "type": "focus_lost"
+          }
+        ]
+      },
+      "response": {
+        "state": {
+          "mode": "action",
+          "phase": "paused",
+          "feedback": "Paused",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "held": [],
+          "seconds": 0.125,
+          "health": 10,
+          "score": 0
+        },
+        "save": {
+          "schema_version": 1,
+          "lifetime": {
+            "runs": 1,
+            "wins": 0,
+            "damage_dealt": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "winning-contact-keeps-terminal-state",
+      "request_schema": "game_request",
+      "response_schema": "action_response",
+      "request": {
+        "kind": "game",
+        "mode": "action",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "input",
+            "keys": [
+              "left"
+            ]
+          },
+          {
+            "type": "tick",
+            "dt": 0.125
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "collect"
+          },
+          {
+            "type": "hit",
+            "amount": 100
+          },
+          {
+            "type": "reset"
+          }
+        ]
+      },
+      "response": {
+        "state": {
+          "mode": "action",
+          "phase": "won",
+          "feedback": "Complete",
+          "position": [
+            -0.5,
+            0.0
+          ],
+          "held": [],
+          "seconds": 0.125,
+          "health": 10,
+          "score": 3
+        },
+        "save": {
+          "schema_version": 1,
+          "lifetime": {
+            "runs": 1,
+            "wins": 1,
+            "damage_dealt": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "management-id-once-and-nested-resources",
+      "request_schema": "game_request",
+      "response_schema": "management_response",
+      "request": {
+        "kind": "game",
+        "mode": "management",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "rest",
+            "id": ""
+          },
+          {
+            "type": "haul",
+            "id": "illustrative-haul"
+          },
+          {
+            "type": "haul",
+            "id": "illustrative-haul"
+          }
+        ]
+      },
+      "response": {
+        "state": {
+          "mode": "management",
+          "phase": "playing",
+          "feedback": "Already applied",
+          "resources": {
+            "fuel": 3,
+            "lift": 1,
+            "credits": 3
+          },
+          "day": 1,
+          "day_limit": 3,
+          "target": 5,
+          "processed": [
+            "illustrative-haul"
+          ]
+        },
+        "save": {
+          "schema_version": 1,
+          "lifetime": {
+            "runs": 1,
+            "wins": 0,
+            "damage_dealt": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "management-end-day-wins-with-resources-retained",
+      "request_schema": "game_request",
+      "response_schema": "management_response",
+      "request": {
+        "kind": "game",
+        "mode": "management",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "rest",
+            "id": "camp"
+          },
+          {
+            "type": "haul",
+            "id": "load-A"
+          },
+          {
+            "type": "haul",
+            "id": "load-B"
+          },
+          {
+            "type": "end_day"
+          },
+          {
+            "type": "rest",
+            "id": "ignored-after-result"
+          }
+        ]
+      },
+      "response": {
+        "state": {
+          "mode": "management",
+          "phase": "won",
+          "feedback": "Complete",
+          "resources": {
+            "fuel": 2,
+            "lift": 1,
+            "credits": 6
+          },
+          "day": 1,
+          "day_limit": 3,
+          "target": 5,
+          "processed": [
+            "camp",
+            "load-A",
+            "load-B"
+          ]
+        },
+        "save": {
+          "schema_version": 1,
+          "lifetime": {
+            "runs": 1,
+            "wins": 1,
+            "damage_dealt": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "management-contract-expiry-stays-lost",
+      "request_schema": "game_request",
+      "response_schema": "management_response",
+      "request": {
+        "kind": "game",
+        "mode": "management",
+        "actions": [
+          {
+            "type": "start"
+          },
+          {
+            "type": "end_day"
+          },
+          {
+            "type": "end_day"
+          },
+          {
+            "type": "end_day"
+          },
+          {
+            "type": "haul",
+            "id": "ignored-after-expiry"
+          }
+        ]
+      },
+      "response": {
+        "state": {
+          "mode": "management",
+          "phase": "lost",
+          "feedback": "Contract expired",
+          "resources": {
+            "fuel": 5,
+            "lift": 2,
+            "credits": 0
+          },
+          "day": 3,
+          "day_limit": 3,
+          "target": 5,
+          "processed": []
+        },
+        "save": {
+          "schema_version": 1,
+          "lifetime": {
+            "runs": 1,
+            "wins": 0,
+            "damage_dealt": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "registered-site-file-only",
+      "request_schema": "pipeline_request",
+      "response_schema": "pipeline_response",
+      "fixture_files": {
+        "site/index.html": "hello demo\n",
+        "notes/unregistered.txt": "Synthetic draft, excluded.\n"
+      },
+      "request": {
+        "kind": "pipeline",
+        "input_root": "${INPUT_ROOT}",
+        "registered": [
+          "site/index.html",
+          "profiles/unused.json",
+          "/outside.txt"
+        ]
+      },
+      "response": {
+        "files": [
+          {
+            "path": "site/index.html",
+            "bytes": 11,
+            "sha256": "e759d2c1a085266f23a398b531a98fa778536bc6f4cc54acc253dbbe52b12cb0"
+          }
+        ],
+        "rejected": [
+          {
+            "path": "/outside.txt",
+            "reason": "unsafe"
+          },
+          {
+            "path": "profiles/unused.json",
+            "reason": "unsafe"
+          }
+        ],
+        "artifact_status": "source-ready"
+      }
+    },
+    {
+      "id": "source-proof-does-not-authorize-phone-launch",
+      "request_schema": "marketing_request",
+      "response_schema": "marketing_response",
+      "request": {
+        "kind": "marketing",
+        "artifact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "evidence": [
+          {
+            "id": "web-source",
+            "artifact_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "target": "web",
+            "status": "source-ready",
+            "passed": true
+          }
+        ],
+        "claims": [
+          {
+            "id": "web-source-reviewed",
+            "target": "web",
+            "status": "source-ready",
+            "requires": [
+              "web-source"
+            ]
+          },
+          {
+            "id": "phone-approved",
+            "target": "ios",
+            "status": "device-accepted",
+            "requires": [
+              "absent-phone-run"
+            ]
+          },
+          {
+            "id": "unbacked-package-promise",
+            "target": "web",
+            "status": "package-verified",
+            "requires": []
+          }
+        ]
+      },
+      "response": {
+        "approved": [
+          {
+            "id": "web-source-reviewed",
+            "evidence": [
+              "web-source"
+            ]
+          }
+        ],
+        "pending": [
+          {
+            "id": "phone-approved",
+            "reason": "Matching evidence required"
+          },
+          {
+            "id": "unbacked-package-promise",
+            "reason": "Matching evidence required"
+          }
+        ]
+      }
+    }
+  ]
+}

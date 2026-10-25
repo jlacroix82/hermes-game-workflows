@@ -1,0 +1,39 @@
+{
+  "example_only": true,
+  "note": "Conceptual capture contract, not an installed runner or fixed engine API. Adapt to verified project capabilities; no screenshots or hashes are implied by this file.",
+  "schema_version": 1,
+  "recipe_id": "inventory.layout.review",
+  "runtime_identity": {
+    "source_or_package_receipt": "project-owned receipt for the actual run",
+    "engine_and_adapter": "record actual pinned versions"
+  },
+  "fixture": {
+    "profile": "owned isolated QA profile",
+    "setup_kind": "labeled synthetic layout fixture",
+    "state_receipt": "initial state and setup/action trace",
+    "ready_condition": "intended inventory screen visible and controls enabled",
+    "capture_milestone": "layout settled after selected locale and viewport applied"
+  },
+  "matrix": {
+    "screen_ids": ["inventory.dense"],
+    "locales": ["en"],
+    "viewports_px": [[1280, 720]],
+    "text_scales": [1.0],
+    "input_modes": ["keyboard"]
+  },
+  "capture": {
+    "method": "actual runtime viewport through discovered project adapter",
+    "raw_root": "owned new run directory/raw",
+    "review_derivatives_root": "owned new run directory/review",
+    "expected_checks": ["text remains within intended bounds", "focus visible", "runtime errors absent"]
+  },
+  "receipt_computed_from_actual_run": [
+    "case_id_and_effective_matrix_values",
+    "source_or_package_identity",
+    "profile_seed_and_action_trace",
+    "ready_assertion_and_capture_timing",
+    "effective_viewport_locale_text_scale_and_render_settings",
+    "raw_capture_hashes_and_derivative_sources",
+    "diagnostics_assertions_review_status_and_pending_cases"
+  ]
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Hermes Game Workflows — evidence-driven game development</title>
+  <desc id="description">Independent alpha toolkit. Three roles: develop the game, make production repeatable, and prepare the launch. A bounded loop: build, evaluate, review, retain. Keep the last accepted version.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .ink { fill: #142f38; }
+      .paper { fill: #f4e8cc; }
+      .muted { fill: #c4d0ca; }
+      .gold { fill: #b28b48; }
+      .rule { stroke: #b28b48; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="#f4e8cc"/>
+  <path d="M36 36H1164V594H36Z" fill="none" stroke="#d4bf96"/>
+  <path d="M56 65H87" stroke="#b28b48" stroke-width="3"/>
+  <text x="100" y="70" class="ink" font-size="12" font-weight="600" letter-spacing="2.2">INDEPENDENT WORKFLOWS FOR HERMES</text>
+  <rect x="1047" y="49" width="97" height="32" rx="3" fill="none" stroke="#b28b48"/>
+  <text x="1095.5" y="70" class="ink" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="2">ALPHA</text>
+
+  <text x="56" y="155" class="ink" font-size="70" font-weight="700" letter-spacing="-2">Hermes Game</text>
+  <text x="56" y="232" class="ink" font-size="70" font-weight="700" letter-spacing="-2">Workflows</text>
+  <text x="60" y="282" class="ink" font-size="23">Guidance and evidence tools, from prototype to launch.</text>
+
+  <!-- Original layered-artifact motif. Every element remains editable. -->
+  <g transform="translate(945 131)">
+    <rect x="-6" y="5" width="144" height="126" rx="5" transform="rotate(-12 66 68)" fill="#d9c59e" stroke="#b28b48" stroke-width="2"/>
+    <rect x="8" y="-7" width="144" height="126" rx="5" transform="rotate(8 80 56)" fill="#e8d9b7" stroke="#b28b48" stroke-width="2"/>
+    <rect x="0" y="0" width="144" height="126" rx="5" fill="#142f38"/>
+    <g fill="none" stroke="#c9a669" stroke-width="2">
+      <rect x="22" y="25" width="18" height="18"/>
+      <path d="M53 29H120M53 39H99"/>
+      <rect x="22" y="54" width="18" height="18"/>
+      <path d="M53 58H120M53 68H109"/>
+      <rect x="22" y="83" width="18" height="18"/>
+      <path d="M53 87H120M53 97H88"/>
+    </g>
+  </g>
+
+  <rect x="36" y="326" width="1128" height="268" rx="8" fill="#142f38"/>
+  <g stroke="#52666a" fill="none">
+    <path d="M64 460H1136"/>
+    <path d="M421 350V438M793 350V438"/>
+  </g>
+
+  <g class="paper">
+    <text x="64" y="377" font-size="24" font-weight="600">Develop the game</text>
+    <text x="453" y="377" font-size="24" font-weight="600">Make production repeatable</text>
+    <text x="825" y="377" font-size="24" font-weight="600">Prepare the launch</text>
+  </g>
+  <g class="muted" font-size="16">
+    <text x="64" y="411">Rules · player journeys · reliability</text>
+    <text x="453" y="411">Assets · tools · verified packages</text>
+    <text x="825" y="411">Positioning · media · honest claims</text>
+  </g>
+  <text x="64" y="491" fill="#c9a669" font-size="12" font-weight="600" letter-spacing="2">A BOUNDED IMPROVEMENT LOOP</text>
+
+  <g class="paper" font-size="25" font-weight="600">
+    <text x="64" y="534">Build</text>
+    <text x="317" y="534">Evaluate</text>
+    <text x="602" y="534">Review</text>
+    <text x="890" y="534">Retain</text>
+  </g>
+  <g class="rule" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 525H264M255 518L264 525L255 532"/>
+    <path d="M462 525H549M540 518L549 525L540 532"/>
+    <path d="M732 525H837M828 518L837 525L828 532"/>
+  </g>
+  <text x="64" y="571" class="muted" font-size="16">Keep the last accepted version.</text>
+  <text x="1136" y="571" fill="#c9a669" text-anchor="end" font-size="14">Evidence-driven · Reversible · Human-reviewed</text>
+</svg>
