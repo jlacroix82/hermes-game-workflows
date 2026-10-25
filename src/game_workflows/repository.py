@@ -10,7 +10,7 @@ from .files import Refused, atomic_json, ordinary, read_json, sha, tree
 
 SKILLS = ("game-dev-workstream", "game-pipeline-builder", "game-launch-marketing")
 ROOT_FILES = {"README.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md", "CODE_OF_CONDUCT.md",
-              "CHANGELOG.md", "pyproject.toml", "setup.py", "MANIFEST.in", ".gitignore", "LICENSE"}
+              "CHANGELOG.md", "pyproject.toml", "setup.py", "MANIFEST.in", ".gitignore", ".gitattributes", "LICENSE"}
 ROOT_DIRS = {"skills", "src", "tests", "docs", "evals", "examples", ".github"}
 SKIP_DIRS = {"__pycache__", ".godot", ".git", "data", ".venv"}
 

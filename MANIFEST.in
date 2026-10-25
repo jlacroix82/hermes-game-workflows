@@ -6,7 +6,7 @@ recursive-include .github *.yml *.yaml *.md
 recursive-include tests *.py
 include setup.py
 include README.md CONTRIBUTING.md SECURITY.md SUPPORT.md CODE_OF_CONDUCT.md CHANGELOG.md
-include LICENSE .gitignore pyproject.toml MANIFEST.in
+include LICENSE .gitignore .gitattributes pyproject.toml MANIFEST.in
 global-exclude *.pyc
 global-exclude __pycache__
 global-exclude *.log

@@ -1,0 +1,3 @@
+# Content hashes include line endings. Preserve accepted LF, CRLF and binary
+# bytes in clones and archives; normal text diffing remains available.
+* -text
