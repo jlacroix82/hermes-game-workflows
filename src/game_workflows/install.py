@@ -17,6 +17,8 @@ import uuid
 from .files import Refused, atomic_bytes, atomic_json, data_root, json_bytes, ordinary, read_json, sha
 from .repository import SKILLS
 
+CURRENT_SKILLS = frozenset((*SKILLS, "visualforge", "character-motion-design", "game-design-review"))
+
 
 def _generated_cache(name: str) -> bool:
     """Only Python's immediate bytecode-cache namespace is noncanonical."""
@@ -424,10 +426,20 @@ def recover(profile: Path, *, execute: bool = False) -> dict:
 
 def plan(profile: Path, source: Path | None = None) -> dict:
     profile = ordinary(profile)
-    source = ordinary(source or data_root() / "skills")
+    if source is None:
+        root = data_root()
+        current = root / "current"
+        source = current / "skills" if current.exists() else root / "skills"
+        expected = CURRENT_SKILLS if current.exists() else frozenset(SKILLS)
+    else:
+        expected = None
+    source = ordinary(source)
     manifest = _skill_tree(source)
-    if {p.parent.name for p in source.glob("*/SKILL.md")} != set(SKILLS):
-        raise Refused("Source must contain exactly the three workflow skills")
+    names = {path.parent.name for path in source.glob("*/SKILL.md")}
+    if (expected is not None and names != expected) or (
+        expected is None and names not in (CURRENT_SKILLS, frozenset(SKILLS))
+    ):
+        raise Refused("Source must contain the six current skills or the complete legacy skill set")
     active = ordinary(profile / "skills/hermes-game-workflows")
     state = ordinary(profile / ".game-workflows")
     if (state / "pending.json").exists():

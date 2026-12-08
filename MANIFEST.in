@@ -1,4 +1,5 @@
 recursive-include skills *
+recursive-include current *
 recursive-include evals *
 recursive-include examples *
 recursive-include docs *

@@ -48,7 +48,7 @@ The bundled example is intentionally geometry-only. This is an actual Godot wind
 
 ## Install the skills in Hermes
 
-Have a working Hermes installation and choose the intended **profile home**, not its `skills` subdirectory. Inspect the read-only plan first:
+This checkout installs the six skills listed in [Start here](START-HERE.md). Have a working Hermes installation and choose the intended **profile home**, not its `skills` subdirectory. Inspect the read-only plan first:
 
 ```text
 game-workflows install --profile /absolute/path/to/hermes-profile

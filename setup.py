@@ -18,7 +18,7 @@ class BundleData(build_py):
                 if item.is_symlink() or getattr(item.lstat(), "st_file_attributes", 0) & 0x400:
                     raise RuntimeError("Linked generated bundle paths are unsupported")
             shutil.rmtree(target)
-        for name in ("skills", "evals", "examples"):
+        for name in ("skills", "current", "evals", "examples"):
             shutil.copytree(Path(__file__).parent / name, target / name,
                             dirs_exist_ok=False,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".godot", ".git", ".venv",
