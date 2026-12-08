@@ -1,0 +1,383 @@
+{
+  "screenshots": [
+    {
+      "style": "broadcast",
+      "view": "match",
+      "filename": "01-broadcast.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "contentEnd": 817,
+      "assets": [
+        [
+          1727,
+          911
+        ],
+        [
+          1672,
+          941
+        ],
+        [
+          1672,
+          941
+        ]
+      ],
+      "textOverflow": []
+    },
+    {
+      "style": "whiteboard",
+      "view": "match",
+      "filename": "02-whiteboard.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "contentEnd": 817,
+      "assets": [
+        [
+          1727,
+          911
+        ],
+        [
+          1672,
+          941
+        ],
+        [
+          1672,
+          941
+        ]
+      ],
+      "textOverflow": []
+    },
+    {
+      "style": "album",
+      "view": "match",
+      "filename": "03-card-album.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "contentEnd": 817,
+      "assets": [
+        [
+          1727,
+          911
+        ],
+        [
+          1672,
+          941
+        ],
+        [
+          1672,
+          941
+        ]
+      ],
+      "textOverflow": []
+    },
+    {
+      "style": "album",
+      "view": "draft",
+      "filename": "04-reward-draft.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "contentEnd": 727,
+      "assets": [
+        [
+          1727,
+          911
+        ],
+        [
+          1672,
+          941
+        ],
+        [
+          1672,
+          941
+        ]
+      ],
+      "textOverflow": []
+    },
+    {
+      "style": "broadcast",
+      "view": "shootout",
+      "filename": "05-shootout.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "contentEnd": 636,
+      "assets": [
+        [
+          1727,
+          911
+        ],
+        [
+          1672,
+          941
+        ],
+        [
+          1672,
+          941
+        ]
+      ],
+      "textOverflow": []
+    }
+  ],
+  "responsive": [
+    {
+      "style": "broadcast",
+      "view": "match",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 920
+    },
+    {
+      "style": "broadcast",
+      "view": "draft",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 798
+    },
+    {
+      "style": "broadcast",
+      "view": "shootout",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 686
+    },
+    {
+      "style": "whiteboard",
+      "view": "match",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 924
+    },
+    {
+      "style": "whiteboard",
+      "view": "draft",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 798
+    },
+    {
+      "style": "whiteboard",
+      "view": "shootout",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 686
+    },
+    {
+      "style": "album",
+      "view": "match",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 930
+    },
+    {
+      "style": "album",
+      "view": "draft",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 786
+    },
+    {
+      "style": "album",
+      "view": "shootout",
+      "width": 360,
+      "height": 800,
+      "contentEnd": 686
+    },
+    {
+      "style": "broadcast",
+      "view": "match",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 902
+    },
+    {
+      "style": "broadcast",
+      "view": "draft",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 759
+    },
+    {
+      "style": "broadcast",
+      "view": "shootout",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 686
+    },
+    {
+      "style": "whiteboard",
+      "view": "match",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 907
+    },
+    {
+      "style": "whiteboard",
+      "view": "draft",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 759
+    },
+    {
+      "style": "whiteboard",
+      "view": "shootout",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 678
+    },
+    {
+      "style": "album",
+      "view": "match",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 913
+    },
+    {
+      "style": "album",
+      "view": "draft",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 747
+    },
+    {
+      "style": "album",
+      "view": "shootout",
+      "width": 390,
+      "height": 844,
+      "contentEnd": 686
+    },
+    {
+      "style": "broadcast",
+      "view": "match",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 817
+    },
+    {
+      "style": "broadcast",
+      "view": "draft",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 760
+    },
+    {
+      "style": "broadcast",
+      "view": "shootout",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 636
+    },
+    {
+      "style": "whiteboard",
+      "view": "match",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 817
+    },
+    {
+      "style": "whiteboard",
+      "view": "draft",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 760
+    },
+    {
+      "style": "whiteboard",
+      "view": "shootout",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 636
+    },
+    {
+      "style": "album",
+      "view": "match",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 817
+    },
+    {
+      "style": "album",
+      "view": "draft",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 760
+    },
+    {
+      "style": "album",
+      "view": "shootout",
+      "width": 844,
+      "height": 390,
+      "contentEnd": 636
+    },
+    {
+      "style": "broadcast",
+      "view": "match",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 817
+    },
+    {
+      "style": "broadcast",
+      "view": "draft",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 727
+    },
+    {
+      "style": "broadcast",
+      "view": "shootout",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 636
+    },
+    {
+      "style": "whiteboard",
+      "view": "match",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 817
+    },
+    {
+      "style": "whiteboard",
+      "view": "draft",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 727
+    },
+    {
+      "style": "whiteboard",
+      "view": "shootout",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 636
+    },
+    {
+      "style": "album",
+      "view": "match",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 817
+    },
+    {
+      "style": "album",
+      "view": "draft",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 727
+    },
+    {
+      "style": "album",
+      "view": "shootout",
+      "width": 1024,
+      "height": 768,
+      "contentEnd": 636
+    }
+  ],
+  "interactions": [
+    "Coach tactic set; chances reset; clock remains paused; playback speed selected.",
+    "Style and view links work; draft picks and locks one reward.",
+    "Shootout input method is separate from the run mockup."
+  ]
+}

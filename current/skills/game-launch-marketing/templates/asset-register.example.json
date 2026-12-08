@@ -1,0 +1,37 @@
+{
+  "example_only": true,
+  "note": "Planning manifest, not a bundled exporter or current storefront specification. Populate from the actual project and verify every selected target requirement.",
+  "schema_version": 1,
+  "product": {"title": null, "reviewed_build_id": null},
+  "assets": [
+    {
+      "asset_id": "store.capsule.primary.en",
+      "surface": "selected-store capsule",
+      "locale": "en",
+      "role": "key_art",
+      "master_path": null,
+      "master_revision_or_sha256": null,
+      "capture_build_id_if_gameplay": null,
+      "rights_record": null,
+      "specification": {
+        "official_url": null,
+        "checked_date": null,
+        "width_px": null,
+        "height_px": null,
+        "format": null,
+        "safe_area_and_allowed_content": null
+      },
+      "recipe": {"crop_or_reframe": null, "text_variant": null},
+      "output_path": null,
+      "output_sha256": null,
+      "checks": {
+        "technical_export": "pending",
+        "actual_size_legibility_and_composition": "pending",
+        "truthful_product_claims": "pending",
+        "rights_and_locale": "pending",
+        "destination_preview": "pending"
+      },
+      "publication": {"authorized_destination": null, "status": "not_published"}
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "conflicting_frame_duration": {
+    "aseprite_ms": 125,
+    "godot_ms": 166.66666666666666,
+    "input": {
+      "duration": 2,
+      "durationMs": 125,
+      "fps": 12
+    }
+  },
+  "runtime": {
+    "architecture": "aarch64",
+    "gpu": false,
+    "host": "thinkstationpgx-e7fb"
+  },
+  "scope": "CPU helper source executed with synthetic assets. No model download, generator, studio service, or live synchronization exercised.",
+  "source_sha256": {
+    "atlas_packer.py": "73d047997bf3515c43a1fc549d4ec49e07460675d111a06440f47a0edbe30317",
+    "export_formats.py": "00eac6f440c540369a24ea7b2ce87dd28245e62be9d5086c5f9dfcd76aa79fa2",
+    "world_kit.py": "692b3a7b370a23472f0f586020ecbd15dd78ba2a624fb074c6c5ca13b598934d"
+  },
+  "sprite_fixture": {
+    "aseprite_ms": [
+      50,
+      125,
+      167,
+      100
+    ],
+    "exported_tres_frames_reconstructed": 4,
+    "includes_blank_and_half_alpha_frames": true,
+    "logical_source_size": [
+      48,
+      40
+    ],
+    "original_rgba_frames_reconstructed": 4,
+    "repeat_output_identical": true,
+    "target_godot_frame_ms": [
+      50.0,
+      125.0,
+      166.66666666666666,
+      100.0
+    ]
+  },
+  "terrain_fixture": {
+    "atlas_pixels": [
+      192,
+      144
+    ],
+    "canonical_masks": 47,
+    "raw_neighbourhoods_checked": 256
+  },
+  "upstream_commit": "f9044f5586c9be73a1bb3dd6e0b6d11d9705c01c"
+}

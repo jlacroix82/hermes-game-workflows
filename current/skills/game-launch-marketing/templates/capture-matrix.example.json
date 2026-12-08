@@ -1,0 +1,43 @@
+{
+  "example_only": true,
+  "note": "Planning contract, not a runnable capture adapter or store approval. Add purpose-selected rows from the actual supported game; retain raw evidence and review each selected export.",
+  "schema_version": 1,
+  "product": {
+    "title": null,
+    "package_build_id": null,
+    "package_sha256": null,
+    "settings_or_rules_revision": null
+  },
+  "session": {
+    "permissions_and_guard": null,
+    "isolated_profile_or_fixture": null,
+    "timeout_seconds": null,
+    "capture_adapter_and_version": null,
+    "raw_capture_directory": null,
+    "review_sheet_path": null
+  },
+  "shots": [
+    {
+      "shot_id": "main-decision.en.wide",
+      "purpose": "Show the core player decision and its readable feedback",
+      "screen_or_scene": null,
+      "state_setup_or_replay": null,
+      "synthetic_showcase_state": true,
+      "locale": "en",
+      "viewport_px": {"width": null, "height": null},
+      "readiness_condition": null,
+      "expected_visible_proof": null,
+      "raw_capture_path": null,
+      "raw_capture_sha256": null,
+      "review": {
+        "capture_execution": "pending",
+        "content_and_actual_size": "pending",
+        "locale_and_layout": "pending",
+        "representative_and_private_data_free": "pending",
+        "selection": "pending",
+        "reason_and_evidence": null
+      },
+      "selected_derivative_asset_ids": []
+    }
+  ]
+}

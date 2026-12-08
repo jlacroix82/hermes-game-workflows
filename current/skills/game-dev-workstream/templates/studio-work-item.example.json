@@ -1,0 +1,45 @@
+{
+  "record_kind": "studio-work-item-view",
+  "schema_version": 1,
+  "purpose": "Optional projection of an existing task record; not a runner protocol, new tracker or execution authorization.",
+  "item_id": "cooldown-rule-change",
+  "existing_record": "project task or issue reference",
+  "task_revision": "shared task revision supplied to the builder and reviewer",
+  "outcome": "Change the approved cooldown rule and keep its UI and persisted state consistent.",
+  "intent": {
+    "decision_reference": "existing approved decision reference",
+    "before_revision": null,
+    "after_revision": null,
+    "preserve": ["Existing player progress and unrelated game rules"]
+  },
+  "coordination": {
+    "integrating_owner": "coordinator",
+    "decision_owner": "existing behavior owner",
+    "write_owners": [
+      {"owner": "gameplay writer", "paths": ["src/cooldown.gd"], "parent_sha256": null, "edit_scope": "Approved cooldown calculation only"},
+      {"owner": "UI writer", "paths": ["src/cooldown_label.gd"], "parent_sha256": null, "edit_scope": "Display the approved effective cooldown"}
+    ],
+    "reviewer": null,
+    "consultations": [],
+    "remaining_budget": "Use the active task's finite time/call/retry budget"
+  },
+  "readiness": {
+    "status": "not_assessed",
+    "missing_inputs": ["Exact approved rule, parent identities and save compatibility decision"],
+    "dependencies": []
+  },
+  "impact": {
+    "changed_requirement": "Approved cooldown rule",
+    "inspected_set": [],
+    "known_uninspected_set": ["Save ownership, UI, localization and dependent tests"],
+    "unknown_dependency_limits": "No impact analysis has run for this example.",
+    "consumers": [
+      {"reference": "Existing save compatibility record", "owner": "save owner", "assessment": "not_assessed", "reason": "Need to establish whether the persisted representation depends on the old rule.", "evidence": []}
+    ]
+  },
+  "acceptance": [
+    {"player_action": "Use the ability through the normal controls", "criterion": "The ability and cooldown display become available at the approved time", "evidence_kind": "actual behavior", "status": "not_assessed", "evidence": []},
+    {"player_action": "Open a representative prior save, advance, save and reopen", "criterion": "Existing player progress survives and the cooldown follows the approved compatibility rule", "evidence_kind": "persistence and compatibility", "status": "not_assessed", "evidence": []}
+  ],
+  "review": {"verdict": "not_assessed", "reviewer": null, "review_session": null, "independent_session": null, "source_or_build": null, "execution_host": null, "findings": [], "deferred_gates": []}
+}

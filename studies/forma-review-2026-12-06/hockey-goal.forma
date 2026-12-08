@@ -1,0 +1,52 @@
+units("m")
+
+ice = box(3.20, 2.95, 0.14, at=(0, -0.18, -0.07))
+  | bevel("all", 0.048)
+  | mat("ice", color=(0.66, 0.82, 0.87), roughness=0.41)
+
+# The playable side of the goal faces negative y.
+goal_line = box(3.00, 0.032, 0.001, at=(0, 0, 0.001))
+  | mat("goal_line_red", color=(0.75, 0.22, 0.30), roughness=0.75)
+
+crease = cyl(0.70, 0.004, segs=40, at=(0, 0, 0.002))
+  | cut(box(2, 1, 1, at=(0, 0.5, 0)))
+  | mat("crease_blue", color=(0.40, 0.68, 0.81), roughness=0.55)
+
+front_frame = tube([(-0.94,0,0.041),(-0.94,0,1.13),(-0.913,0,1.19),(-0.86,0,1.22),(0.86,0,1.22),(0.913,0,1.19),(0.94,0,1.13),(0.94,0,0.041)], r=0.041)
+  | mat("goal_red", color=(0.68, 0.13, 0.20), metallic=0.24, roughness=0.34)
+
+base_frame = tube([(-0.94,0,0.04),(-0.93,0.55,0.04),(-0.78,0.82,0.04),(0.78,0.82,0.04),(0.93,0.55,0.04),(0.94,0,0.04)], r=0.038)
+  | mat("goal_red", color=(0.68, 0.13, 0.20), metallic=0.24, roughness=0.34)
+
+rear_cage = tube([(-0.80,0.80,0.065),(-0.72,0.64,0.91),(-0.64,0.60,0.99),(0.64,0.60,0.99),(0.72,0.64,0.91),(0.80,0.80,0.065)], r=0.026)
+  | mat("goal_red", color=(0.68, 0.13, 0.20), metallic=0.24, roughness=0.34)
+
+left_stay = tube([(-0.86,0.015,1.20),(-0.72,0.635,0.93)], r=0.022)
+  | mat("goal_red", color=(0.68, 0.13, 0.20), metallic=0.24, roughness=0.34)
+right_stay = tube([(0.86,0.015,1.20),(0.72,0.635,0.93)], r=0.022)
+  | mat("goal_red", color=(0.68, 0.13, 0.20), metallic=0.24, roughness=0.34)
+
+def vertical_net(x) = tube([(x,0.80,0.05),(x,0.60,0.99),(x,0.024,1.19)], r=0.009) | mat("net_cord", color=(0.91, 0.94, 0.91), roughness=0.90)
+cord_01 = vertical_net(-0.60)
+cord_02 = vertical_net(-0.40)
+cord_03 = vertical_net(-0.20)
+cord_04 = vertical_net(0)
+cord_05 = vertical_net(0.20)
+cord_06 = vertical_net(0.40)
+cord_07 = vertical_net(0.60)
+
+def net_row(y, z, half_width) = tube([(-0.937,0.024,z),(-half_width,y,z),(half_width,y,z),(0.937,0.024,z)], r=0.008) | mat("net_cord", color=(0.91, 0.94, 0.91), roughness=0.90)
+back_row_01 = net_row(0.77, 0.20, 0.78)
+back_row_02 = net_row(0.73, 0.38, 0.76)
+back_row_03 = net_row(0.69, 0.56, 0.75)
+back_row_04 = net_row(0.65, 0.74, 0.73)
+back_row_05 = net_row(0.61, 0.90, 0.72)
+
+roof_cord_01 = tube([(-0.80,0.20,1.12),(0.80,0.20,1.12)], r=0.008)
+  | mat("net_cord", color=(0.91, 0.94, 0.91), roughness=0.90)
+roof_cord_02 = tube([(-0.76,0.39,1.06),(0.76,0.39,1.06)], r=0.008)
+  | mat("net_cord", color=(0.91, 0.94, 0.91), roughness=0.90)
+
+puck = cyl(0.082, 0.044, segs=32, at=(0.32, -1.07, 0.022))
+  | mat("black_rubber", color=(0.09, 0.13, 0.16), roughness=0.87)
+

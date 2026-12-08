@@ -1,0 +1,31 @@
+{
+  "clip": "marker_turn",
+  "clip_started_in_animated_sprite_2d": true,
+  "engine_version": "4.7.2-stable (official)",
+  "imported_logical_sizes": [
+    [
+      48,
+      40
+    ],
+    [
+      48,
+      40
+    ],
+    [
+      48,
+      40
+    ],
+    [
+      48,
+      40
+    ]
+  ],
+  "imported_relative_durations_ms": [
+    50.0000019868215,
+    125.0,
+    166.666666666667,
+    100.000003973643
+  ],
+  "scope": "Headless import and resource readback on a synthetic fixture. No graphical playback or player-facing art review.",
+  "verified": true
+}

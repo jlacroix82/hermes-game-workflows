@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "example-design-input-not-verified-asset",
+  "intent": {
+    "character_role": "original third-person adventurer",
+    "reference_qualities": ["readable momentum", "responsive steering", "stable ground contact"],
+    "view": "third-person",
+    "engine_and_version": "record the actual project engine and exact version",
+    "target_devices": ["record approved targets and input methods"],
+    "implemented_scope": ["ground locomotion", "jump/landing"],
+    "optional_scope": ["crouch", "strafe", "vault", "mantle", "climb", "hit reactions"]
+  },
+  "asset": {
+    "editable_source": "record actual .blend or selected DCC master",
+    "export": "record exact GLB and hash",
+    "author_and_license": "record source, rights, attribution and derivative relationships",
+    "height_m": 1.8,
+    "capsule_radius_m": 0.35,
+    "units": "meters",
+    "up_axis": "+Y in runtime",
+    "asset_forward": "+Z example humanoid convention; verify actual model",
+    "camera_forward": "-Z example engine camera convention",
+    "axis_adapter": "record actual tested model-to-motor rotation",
+    "skeleton_root": "Root example convention",
+    "hips": "Hips example convention",
+    "rest_pose_and_mapping": "record reference pose, bone map and import recipe",
+    "deformation_budget": "record target-specific mesh, bone, skin-influence and material limits",
+    "source_and_exporter_version": "record exact tool versions and options"
+  },
+  "motion": {
+    "units": "meters, seconds, radians unless named otherwise",
+    "walk_speed_mps": 4.0,
+    "sprint_speed_mps": 7.0,
+    "ground_acceleration_mps2": 20.0,
+    "braking_mps2": 24.0,
+    "turn_speed_degrees_per_second": 540.0,
+    "gravity_mps2": 20.0,
+    "jump_speed_mps": 6.0,
+    "coyote_seconds": 0.1,
+    "jump_buffer_seconds": 0.1,
+    "translation_owner_by_state": {"grounded": "motor example", "air": "motor example", "traversal": "select and document before implementation"},
+    "rotation_owner_by_state": {"free_locomotion": "visual facing from intent example", "strafe": "camera heading example", "traversal": "select and document before implementation"}
+  },
+  "clip_record_example": {
+    "name": "walk_forward",
+    "asset_and_animation_path": "record actual imported resource",
+    "duration_seconds": 1.0,
+    "loop": true,
+    "source_bake_hz": 30,
+    "net_root_translation_m": [0.0, 0.0, 0.0],
+    "net_root_yaw_rad": 0.0,
+    "nominal_speed_mps": "measure from intended stride and cycle duration",
+    "root_motion_source": "in-place example; declare actual mode",
+    "contacts": [{"limb": "left_foot", "phase_interval": [0.05, 0.45]}],
+    "coverage": "record gait/direction/start-stop/interaction envelope",
+    "acceptance": "requires exported playback and target-size review"
+  },
+  "traversal_contract": {
+    "status": "optional-not-implemented-by-reference-motor",
+    "classification_limits": "measure against character reach, capsule and available clips",
+    "validation": ["approach", "surface normal", "height and depth", "reach", "swept path", "headroom", "destination capsule"],
+    "target_lifetime": "revalidate moving or destroyed surfaces; store local anchors",
+    "interruption": "record safe reject/abort and velocity handoff per action",
+    "warp_limits": "record supported displacement, rotation and time window per clip"
+  },
+  "acceptance": {
+    "measurements": ["input-to-motion", "peak speed", "stopping distance", "pivot response", "planted-foot drift", "capsule/mesh separation"],
+    "limits": "set project-specific thresholds before comparison",
+    "cases": ["analog and diagonal", "reverse", "walk/sprint/stop", "slope/stair", "wall/ceiling", "ledge/jump/landing", "moving platform", "camera collision", "interrupt/retry"],
+    "separate_gates": ["source inventory", "import", "mechanical fixture", "animated rendered review", "device input", "human feel"]
+  }
+}

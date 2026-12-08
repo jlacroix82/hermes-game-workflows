@@ -1,0 +1,37 @@
+{
+  "example_only": true,
+  "note": "Illustrative contract for an authored ship animation. Adapt fields and paths to the actual project and converter; no runner for this format is bundled.",
+  "schema_version": 1,
+  "asset_id": "ship.frigate.idle",
+  "sources": ["art/masters/ships/frigate.pixelorama"],
+  "dependencies": ["art/contracts/ship-animation.json"],
+  "toolchain": {
+    "exporter": "project-selected verified exporter",
+    "version": "record the actual pinned version"
+  },
+  "output": {
+    "texture": "game/assets/ships/frigate_idle.png",
+    "animation_data": "game/data/ships/frigate_idle.json"
+  },
+  "recipe": {
+    "frame_canvas_px": [128, 96],
+    "frame_count": 4,
+    "frame_durations_ms": [160, 180, 160, 180],
+    "trim": false,
+    "pivot_px": [64, 80],
+    "sampling": "nearest",
+    "preserve_alpha": true,
+    "sheet_padding_px": 2
+  },
+  "provenance": {
+    "source_record": "art/provenance/frigate.json",
+    "license_record": "licenses/art/frigate.txt"
+  },
+  "receipt_computed_by_runner": [
+    "source_and_dependency_sha256",
+    "normalized_recipe_sha256",
+    "effective_toolchain_and_target",
+    "output_sha256",
+    "validation_results"
+  ]
+}

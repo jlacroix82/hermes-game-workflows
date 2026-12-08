@@ -1,0 +1,47 @@
+{
+  "example_only": true,
+  "note": "Planning contract, not actual SDK option names or a bundled reporter. Replace with verified project decisions and implement against the pinned SDK.",
+  "schema_version": 1,
+  "reporting": {
+    "enabled": false,
+    "provider": null,
+    "environment": "development",
+    "public_dsn_or_endpoint": null,
+    "consent_and_retention_policy_record": null
+  },
+  "identity": {
+    "release_and_build_id": null,
+    "distribution_channel": null,
+    "engine_and_sdk_versions": null,
+    "target_os_and_architecture": null
+  },
+  "capture_acceptance": {
+    "handled_events": "unverified",
+    "release_script_or_managed_errors": "unverified",
+    "native_crashes": "unverified",
+    "hangs_or_anrs": "unverified",
+    "symbolication": "unverified"
+  },
+  "approved_context": ["feature", "event_category", "sanitized_recent_actions"],
+  "excluded_by_default": [
+    "access_tokens_and_secrets",
+    "raw_player_saves",
+    "unnecessary_contact_information",
+    "absolute_user_paths",
+    "unreviewed_log_or_memory_attachments"
+  ],
+  "queue_policy_to_define": [
+    "dedicated_cache_directory",
+    "event_disk_and_rate_limits",
+    "backoff_and_retry_limit",
+    "shutdown_flush_timeout",
+    "disable_collection_and_queued_event_behavior"
+  ],
+  "release_receipt_to_record": [
+    "exact_package_sha256",
+    "native_image_debug_ids_and_matching_symbols",
+    "authorized_upload_and_backend_acceptance",
+    "private_test_event_reference",
+    "actual_platform_coverage_and_pending_gates"
+  ]
+}

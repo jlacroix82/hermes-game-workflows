@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "objective": "Repair one input flow and obtain independent review.",
+  "rigor": "standard",
+  "max_parallel": 2,
+  "owners": {"src/input.gd": "code"},
+  "tasks": [
+    {
+      "id": "repair",
+      "role": "implementer",
+      "domain": "code",
+      "write_files": ["src/input.gd"],
+      "depends_on": [],
+      "max_calls": 3,
+      "deliverable": "A scoped source edit against the frozen parent.",
+      "acceptance": ["The relevant real input flow works without duplicate actions."]
+    },
+    {
+      "id": "review",
+      "role": "reviewer",
+      "domain": "qa",
+      "write_files": [],
+      "depends_on": ["repair"],
+      "max_calls": 1,
+      "deliverable": "Independent findings against the current source and available evidence.",
+      "acceptance": ["Identify inspected artifacts, findings and unavailable evidence; do not infer a runtime pass."]
+    }
+  ],
+  "delegations": []
+}

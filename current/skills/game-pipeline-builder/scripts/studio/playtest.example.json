@@ -1,0 +1,11 @@
+{
+  "id": "first-objective-01",
+  "build_sha256": "replace with the SHA-256 of the exact tested build",
+  "platform": "record actual device and OS",
+  "input_method": "record actual controls or test harness",
+  "severity": "normal",
+  "assisted": false,
+  "expected": "A new player can identify the first objective.",
+  "observed": "Record the action taken and actual outcome.",
+  "reproduction": "Record starting profile, seed if applicable, and the actions leading to the result."
+}

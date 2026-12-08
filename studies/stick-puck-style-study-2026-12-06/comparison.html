@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stick &amp; Puck — Visual Comparison</title>
+  <style>
+    @font-face { font-family: Barlow Condensed; src: url("assets/BarlowCondensed-Bold.ttf"); font-weight: 700; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #f3f7f6; background: radial-gradient(ellipse at top left, #22393d, transparent 57%), #101b21; font: 16px/1.45 system-ui, sans-serif; }
+    main { margin: auto; max-width: 2080px; padding: clamp(18px, 3vw, 55px); }
+    header { display: flex; justify-content: space-between; gap: 20px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid #4e646b; }
+    h1 { margin: 0; font: 700 clamp(38px, 5vw, 74px)/1 "Barlow Condensed", sans-serif; }
+    p { margin: 0; color: #c0d0d0; }
+    header p { margin-top: 7px; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #ffd284; outline-offset: 4px; }
+    .open { color: #9eebd6; font-weight: 700; white-space: nowrap; }
+    .styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    article { min-width: 0; }
+    .theme { --chip: #78dfcd; padding: 14px; background: #1a2b32; border: 1px solid #4e646b; border-top: 4px solid var(--chip); border-radius: 4px; }
+    .board { --chip: #d2e1a7; }
+    .album { --chip: #e8a977; }
+    h2 { margin: 0 0 4px; font: 700 34px/1 "Barlow Condensed", sans-serif; color: var(--chip); }
+    .theme p { min-height: 2.9em; }
+    .frame { display: block; margin-top: 14px; overflow: hidden; border: 1px solid #5e7479; aspect-ratio: 1440 / 820; }
+    .frame img { display: block; width: 100%; margin-top: -3.98%; }
+    .theme a:last-child { display: inline-block; margin-top: 11px; font-weight: 700; }
+    @media (max-width: 880px) { .styles { grid-template-columns: 1fr; } .theme p { min-height: auto; } }
+    @media (max-width: 480px) { header { align-items: start; flex-direction: column; gap: 9px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Stick &amp; Puck</h1><p>Three looks for the same decision. Your team leads 3–2 with 15 seconds to go.</p></div>
+      <a class="open" href="index.html">Open interactive mockups</a>
+    </header>
+    <div class="styles">
+      <article class="theme">
+        <h2>Broadcast</h2><p>Angled 3D ice and a TV-style scorebug put the match at center stage.</p>
+        <a class="frame" href="review/01-broadcast.png" aria-label="Full-size Broadcast mockup"><img src="review/01-broadcast.png" alt="Broadcast match screen with a blue arena beside the coach's bench"></a>
+        <a href="index.html#broadcast/match">Try Broadcast</a>
+      </article>
+      <article class="theme board">
+        <h2>Whiteboard</h2><p>Magnetic player markers and a marked slot show where the pressure is coming from.</p>
+        <a class="frame" href="review/02-whiteboard.png" aria-label="Full-size Whiteboard mockup"><img src="review/02-whiteboard.png" alt="Whiteboard match screen with colored magnets, puck trail, and defensive zone"></a>
+        <a href="index.html#whiteboard/match">Try Whiteboard</a>
+      </article>
+      <article class="theme album">
+        <h2>Card Album</h2><p>Vintage hockey prints carry the same visual style from the rink to the reward draft.</p>
+        <a class="frame" href="review/03-card-album.png" aria-label="Full-size Card Album mockup"><img src="review/03-card-album.png" alt="Card Album match screen with an ivory print frame and vintage ice illustration"></a>
+        <a href="index.html#album/match">Try Card Album</a>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
+

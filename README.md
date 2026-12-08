@@ -1,3 +1,5 @@
+**For the current private toolkit and LLM handoff, see [Start here](START-HERE.md).**
+
 # Hermes Game Workflows
 
 Three reusable skills and a small evidence toolkit for developing, testing, packaging and marketing games with Hermes. Turn real failures into narrow, evaluated workflow improvements while preserving the last accepted version.

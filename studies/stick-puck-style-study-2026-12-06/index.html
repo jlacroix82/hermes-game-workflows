@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stick &amp; Puck — Art Direction Study</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-style="broadcast">
+  <div class="review-bar">
+    <div class="review-inner">
+      <div class="review-label">Style study</div>
+      <nav class="review-options" aria-label="Graphic style">
+        <button type="button" data-set-style="broadcast" aria-pressed="true"><i class="style-dot broadcast-dot" aria-hidden="true"></i>Broadcast</button>
+        <button type="button" data-set-style="whiteboard" aria-pressed="false"><i class="style-dot board-dot" aria-hidden="true"></i>Whiteboard</button>
+        <button type="button" data-set-style="album" aria-pressed="false"><i class="style-dot album-dot" aria-hidden="true"></i>Card Album</button>
+      </nav>
+      <nav class="review-options review-views" aria-label="Mockup screen">
+        <button type="button" data-set-view="match" aria-pressed="true">Match</button>
+        <button type="button" data-set-view="draft" aria-pressed="false">Reward draft</button>
+        <button type="button" data-set-view="shootout" aria-pressed="false">Shootout</button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="masthead">
+      <div class="wordmark"><span class="brand-icon" aria-hidden="true"></span><h1>Stick &amp; Puck</h1></div>
+      <div class="run-meta" aria-label="Winter Cup, game 4, run record 2 wins and 1 loss">
+        <span class="run-name">Winter Cup</span>
+        <span class="run-game">Game 4</span>
+        <span class="run-record"><span class="record-light" aria-hidden="true"></span><span id="run-wins">2</span> W <span class="slash">/</span> 1 L</span>
+      </div>
+      <div class="standalone-meta" hidden>Standalone challenge</div>
+    </header>
+
+    <section data-view="match" aria-label="Coach a match">
+      <div class="match-score">
+        <div class="team team-home">
+          <span class="team-badge home-badge" aria-hidden="true">HH</span>
+          <div><span class="team-role">Your team</span><h2>Harbor <span class="team-mascot">Hounds</span></h2></div>
+        </div>
+        <div class="scoreline" aria-label="Harbor Hounds 3, Northbank Foxes 2, third period, 15 seconds remaining, paused">
+          <strong class="score-number score-home">3</strong>
+          <div class="score-time"><span class="period">3rd period</span><time datetime="PT15S">0:15</time><span class="paused-marker">Paused</span></div>
+          <strong class="score-number score-away">2</strong>
+        </div>
+        <div class="team team-away">
+          <span class="team-badge away-badge" aria-hidden="true">NF</span>
+          <div><span class="team-role">Opponent</span><h2>Northbank <span class="team-mascot">Foxes</span></h2></div>
+        </div>
+      </div>
+
+      <div class="match-grid">
+        <section class="ice-panel" aria-label="Match view">
+          <header class="panel-header ice-header">
+            <h2 id="ice-heading">Rinkside</h2>
+            <span class="puck-possession"><i aria-hidden="true"></i>Northbank possession</span>
+          </header>
+          <div class="ice-view">
+            <img class="arena-art broadcast-art" src="assets/broadcast-rink.png" alt="An angled view of a packed ice arena, with the home team in teal and the visitors in burgundy">
+            <img class="arena-art album-art" src="assets/album-rink.png" alt="A vintage print of the teal and burgundy teams skating on the ice">
+            <div class="tactics-board" role="img" aria-label="Rink diagram. Northbank carries the puck toward Harbor’s goal. Two Harbor skaters between the puck and goal are guarding the slot.">
+              <div class="rink">
+                <span class="center-line rink-line"></span><span class="left-line rink-line"></span><span class="right-line rink-line"></span>
+                <span class="goal-line goal-line-left rink-line"></span><span class="goal-line goal-line-right rink-line"></span>
+                <i class="faceoff center-circle"></i><i class="faceoff faceoff-nw"></i><i class="faceoff faceoff-sw"></i><i class="faceoff faceoff-ne"></i><i class="faceoff faceoff-se"></i>
+                <i class="crease left-crease"></i><i class="crease right-crease"></i>
+                <span class="slot"></span><span class="slot-label">Slot</span>
+                <i class="puck-route"></i>
+                <span class="magnet fox" style="--x:50%;--y:30%">12</span><span class="magnet fox" style="--x:42%;--y:56%">9</span><span class="magnet fox" style="--x:46%;--y:82%">18</span><span class="magnet fox goalie" style="--x:90%;--y:50%">G</span>
+                <span class="magnet hound" style="--x:61%;--y:61%">16</span><span class="magnet hound" style="--x:26%;--y:44%">4</span><span class="magnet hound" style="--x:23%;--y:72%">22</span><span class="magnet hound goalie" style="--x:10%;--y:50%">G</span>
+                <i class="puck-on-board" style="--x:39%;--y:54%"></i>
+              </div>
+              <div class="board-legend"><span><i class="legend-hound" aria-hidden="true"></i>Harbor</span><span><i class="legend-fox" aria-hidden="true"></i>Northbank</span><span><i class="legend-puck" aria-hidden="true"></i>Puck</span></div>
+            </div>
+          </div>
+          <div class="match-stats">
+            <div class="stat"><span>Shots on goal</span><strong><span class="us">18</span><small>–</small><span class="them">21</span></strong></div>
+            <div class="stat danger-stat"><div><span>Dangerous chances</span><small>Since last tactic change</small></div><strong><span class="us" id="danger-us">1</span><small>–</small><span class="them" id="danger-them">3</span></strong></div>
+          </div>
+        </section>
+
+        <section class="bench" aria-labelledby="bench-heading">
+          <header class="panel-header bench-header"><h2 id="bench-heading">The Bench</h2><span class="mode-label"><i aria-hidden="true"></i>Coach</span></header>
+          <div class="bench-body">
+            <div class="bench-brief"><strong>Protect a one-goal lead</strong><p>Northbank have had three dangerous chances since your last call.</p></div>
+            <div class="tactics" role="group" aria-label="Select a tactic">
+              <button type="button" class="tactic" data-tactic="balanced" data-active="true" aria-pressed="false">
+                <span class="tactic-icon tactic-balance" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tactic-copy"><strong>Balanced</strong><small>Spread support · steady risk</small></span><span class="tactic-state">In use</span>
+              </button>
+              <button type="button" class="tactic" data-tactic="attack" data-active="false" aria-pressed="false">
+                <span class="tactic-icon tactic-attack" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tactic-copy"><strong>Attack</strong><small>More pressure · space behind</small></span><span class="tactic-state" hidden></span>
+              </button>
+              <button type="button" class="tactic" data-tactic="defend" data-active="false" aria-pressed="true">
+                <span class="tactic-icon tactic-defend" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tactic-copy"><strong>Defend</strong><small>Protect the slot · fewer rushes</small></span><span class="tactic-state">Selected</span>
+              </button>
+            </div>
+            <button type="button" class="primary-action" id="set-tactic"><span id="tactic-action-label">Set Defend</span><span aria-hidden="true">→</span></button>
+            <div class="speed-control"><span>Simulation speed</span><div class="segments" role="group" aria-label="Simulation speed"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div></div>
+            <p class="screen-reader" id="bench-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="draft" data-view="draft" aria-labelledby="draft-heading" hidden>
+      <header class="draft-header">
+        <div class="draft-result"><strong>3–2</strong><span>Victory</span></div>
+        <div><h2 id="draft-heading">Draft a reward</h2><p>Pick one upgrade to carry through this run.</p></div>
+      </header>
+      <div class="draft-cards" role="group" aria-label="Choose one run reward">
+        <button type="button" class="reward-card" data-reward="wall" aria-pressed="false">
+          <span class="card-category">Defense</span>
+          <span class="card-art wall-art" aria-hidden="true"><i class="play-ring"></i><i class="wall-stripe"></i><i class="card-puck puck-one"></i><i class="card-puck puck-two"></i><i class="card-puck puck-three"></i></span>
+          <span class="card-info"><strong>Blue Line Wall</strong><span class="card-effects"><span>+8 Defense</span></span><small>Close the lane before it opens.</small></span>
+          <span class="reward-state">Choose</span>
+        </button>
+        <button type="button" class="reward-card" data-reward="screen" aria-pressed="true">
+          <span class="card-category">Shooting</span>
+          <span class="card-art screen-art" aria-hidden="true"><i class="play-net"></i><i class="card-puck puck-one"></i><i class="card-puck puck-two"></i><i class="card-puck puck-three"></i></span>
+          <span class="card-info"><strong>Slot Screen</strong><span class="card-effects"><span>+9 Shot</span><span class="tradeoff">−2 Speed</span></span><small>Screening shots delay the goalie.</small></span>
+          <span class="reward-state">Selected</span>
+        </button>
+        <button type="button" class="reward-card" data-reward="outlet" aria-pressed="false">
+          <span class="card-category">Teamwork</span>
+          <span class="card-art outlet-art" aria-hidden="true"><i class="pass-arrow pass-one"></i><i class="pass-arrow pass-two"></i><i class="card-puck puck-one"></i><i class="card-puck puck-two"></i></span>
+          <span class="card-info"><strong>Long Outlet</strong><span class="card-effects"><span>+7 Passing</span><span>+3 Shot</span><span class="tradeoff">−2 Defense</span></span><small>Trade coverage for a quicker breakout.</small></span>
+          <span class="reward-state">Choose</span>
+        </button>
+      </div>
+      <div class="draft-footer"><p id="draft-status" role="status"><strong>Next match · Foundry Owls</strong><br>Expect quick counterattacks.</p><button type="button" class="primary-action" id="lock-draft"><span>Draft Slot Screen</span><span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section class="shootout" data-view="shootout" aria-labelledby="shootout-heading" hidden>
+      <div class="shootout-art"><img src="assets/shootout.png" alt="From behind a teal-uniformed skater, looking across the ice at the goalie and net"></div>
+      <div class="shootout-ui">
+        <h2 id="shootout-heading">Shootout Challenge</h2>
+        <p>Five attempts against the goalie.</p>
+        <fieldset class="shootout-choices">
+          <legend>How will you take the attempt?</legend>
+          <button type="button" data-shootout="coach" aria-pressed="false"><strong>Coach attempt</strong><small>Pick the shooter and approach.</small><i aria-hidden="true"></i></button>
+          <button type="button" data-shootout="manual" aria-pressed="true"><strong>Take the shot</strong><small>Aim and release the puck yourself.</small><i aria-hidden="true"></i></button>
+        </fieldset>
+        <div id="shootout-status" class="shootout-status" role="status">Manual attempt selected.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

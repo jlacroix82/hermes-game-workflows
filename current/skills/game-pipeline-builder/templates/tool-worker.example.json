@@ -1,0 +1,75 @@
+{
+  "example_only": true,
+  "note": "Illustrative inventory fields, not an executable dispatcher or Hermes MCP configuration. Replace proposed values with discovered facts in the project's one authoritative pipeline record. No referenced worker, wrapper, model or tool is implied to be installed.",
+  "schema_version": 1,
+  "controller": {
+    "host_id": "controller",
+    "hermes_version": "record discovered version",
+    "model_endpoint_reference": "reference existing local or remote provider configuration without credentials",
+    "tool_calling_status": "not_verified",
+    "vision_status": "not_verified"
+  },
+  "hosts": [
+    {
+      "id": "controller",
+      "os_architecture": "discover",
+      "role": "coordination and artifact acceptance"
+    },
+    {
+      "id": "asset-worker",
+      "os_architecture": "discover",
+      "role": "application execution",
+      "working_directory": "owned absolute worker job path",
+      "source_roots": ["declared worker source root"],
+      "staging_root": "new worker staging path",
+      "renderer_device": "record actual device or software rendering",
+      "resource_owner": "one coordinator per stateful session; repository policy may be stricter"
+    }
+  ],
+  "operations": [
+    {
+      "id": "asset.scene.inspect",
+      "execution_host": "asset-worker",
+      "application": "Blender",
+      "application_version": "discover",
+      "transport": {
+        "kind": "mcp_stdio",
+        "server_configuration_reference": "existing explicitly supplied server-spec JSON",
+        "server_host": "asset-worker",
+        "server_version": "discover",
+        "shared_filesystem_with_application": true,
+        "remote_route": "existing authenticated SSH stdio wrapper if remote; no exposed addon socket"
+      },
+      "server_native_tool": "get_scene_info",
+      "arguments": {"limit": 10},
+      "schema_identity": "compute from live tools/list response",
+      "status": "not_configured",
+      "timeout_seconds": 30,
+      "cancellation": "client deadline is not application cancellation; record owned-session cleanup",
+      "evidence": []
+    },
+    {
+      "id": "media.inspect",
+      "execution_host": "asset-worker",
+      "application": "ffprobe",
+      "application_version": "discover",
+      "transport": {"kind": "argv_process"},
+      "argv": ["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", "clip.mp4"],
+      "status": "not_verified",
+      "timeout_seconds": 30,
+      "evidence": []
+    }
+  ],
+  "asset_job_contract": {
+    "asset_id": "prop.example",
+    "input_records": ["editable master, dependencies and computed input hashes"],
+    "editable_output": "new staged .blend plus declared dependencies",
+    "runtime_outputs": ["declared staged GLB or image files"],
+    "artifact_destination_host": "controller",
+    "transfer_acceptance": ["constrain paths to owned roots", "verify declared output hashes", "preserve manual and prior accepted files"],
+    "promotion_acceptance": ["effective application readback", "actual file structure and visual inspection", "game-engine import and in-context evidence"],
+    "receipt": ["controller and execution host IDs", "source and recipe hashes", "actual tool/server/schema versions", "calls or argv and raw results", "device/renderer", "output hashes", "checks and pending gates"]
+  },
+  "acceptance_levels": ["missing", "configured", "adapter-fixture tested", "real application verified"],
+  "secrets": "Keep credentials in existing private configuration; do not put values in this inventory or public receipts."
+}

@@ -1,0 +1,11 @@
+Selected adaptations from https://github.com/EL4CTEO/godot-skills
+Commit: 756c7c4a02b6c6128c26164e68252e2e4abdfad8
+Copyright (c) 2026 EL4CTEO. MIT license in UPSTREAM-LICENSE.txt.
+
+Adapted API lookup, project inspection, GDScript checking, headless execution and
+scene-editing helpers. Private changes add execution controls, engine identities,
+strict completion/failure handling, contained staged scene edits and offline
+documentation behavior. The workflow guide summarizes selected technical ideas.
+The other upstream skills, installers, C# build tools, shader tools and test
+framework are not installed by this adaptation. Snippet checking is a new scoped
+GDScript-only helper inspired by the upstream compiled-documentation tests.

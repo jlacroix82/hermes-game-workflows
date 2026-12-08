@@ -1,0 +1,14 @@
+# Illustrative Hermes entry for a verified local Godot editor. Merge the entry
+# into the explicitly selected profile after connecting the named project.
+mcp_servers:
+  godot_scene:
+    enabled: false
+    url: "http://127.0.0.1:9080/mcp"
+    connect_timeout: 15
+    timeout: 30
+    supports_parallel_tool_calls: false
+    trust: untrusted
+    tools:
+      resources: false
+      prompts: false
+      include: [get_project_info, get_current_scene, get_scene_tree, get_node_properties]
