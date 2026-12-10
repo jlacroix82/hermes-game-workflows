@@ -28,6 +28,7 @@ A stage names its inputs and identities, actual operation, owned outputs, accept
 | 2D sprite/tile packs, animation timing and cues, material maps or incremental asset sync | [2D asset packs](references/2d-asset-packs.md) |
 | Rigged 3D character assets, retargeting and movement integration | Load `character-motion-design`; retain source/export/import identities and existing worker guards |
 | Engine/CI/package checks and developer handoff | [Pipeline acceptance](references/pipeline-acceptance.md), [build/release](references/build-and-release.md) |
+| Release package hygiene, patch comparison or protection review | [Release audit](references/release-audit.md) |
 | Local tools, Blender MCP or another render worker | [Tools/workers](references/local-tools-and-workers.md); [first-use setup](references/first-use-tool-setup.md) only for a missing selected dependency |
 | Native editor MCP for Godot, Blender, Unity, Unreal, Figma or Roblox | [Editor connections and verification](references/editor-mcp.md). Discover the live tools and confirm the active project before a scene change. |
 | Three.js assets intended for Godot | [Three.js bridge](references/threejs-godot-assets.md); target gameplay/shaders still need engine implementation |
