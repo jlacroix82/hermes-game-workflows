@@ -1,0 +1,59 @@
+{
+  "package": "sculta-3d@0.4.6",
+  "upstreamCommit": "c2d1aa94b5be42c4445678d0114efd30eaaed51a",
+  "wasm": {
+    "bytes": 1303392,
+    "sha256": "ecc2059dc9b40a2a5a0be4de0147a12227dbd45405714ecfccac6bb23f4513d3",
+    "hostImports": 0
+  },
+  "inputSha256": "bc6dec2c5b551f99422739fe61dba66562a1ef92b35fd48891611194606bd6d0",
+  "runtime": {
+    "platform": "linux",
+    "architecture": "arm64",
+    "node": "v24.22.2",
+    "gpu": false
+  },
+  "strictEvaluation": true,
+  "namedMeshParts": [
+    "back_row_01",
+    "back_row_02",
+    "back_row_03",
+    "back_row_04",
+    "back_row_05",
+    "base_frame",
+    "cord_01",
+    "cord_02",
+    "cord_03",
+    "cord_04",
+    "cord_05",
+    "cord_06",
+    "cord_07",
+    "crease",
+    "front_frame",
+    "goal_line",
+    "ice",
+    "left_stay",
+    "puck",
+    "rear_cage",
+    "right_stay",
+    "roof_cord_01",
+    "roof_cord_02"
+  ],
+  "triangles": 1344,
+  "outputs": {
+    "hockey-goal.glb": {
+      "bytes": 59072,
+      "sha256": "cf12fdab05b96ba13e99998b65ec16391fefae3bbade99b36a387ecfb9911cd4"
+    },
+    "hockey-goal-iso.png": {
+      "bytes": 93812,
+      "sha256": "79d69cfd14b12104584616bc39c09558c34608a71be279e734a99fa5a2a61f15"
+    },
+    "hockey-goal-front.png": {
+      "bytes": 36062,
+      "sha256": "1b83c4e7b88c21c6b5686ce892b6ea76b5aa0d4c4b94e331b2214946092fe8db"
+    }
+  },
+  "byteIdenticalInTwoFreshInstances": true,
+  "scope": "Original hand-authored Forma script, exported and checked as binary glTF 2.0. No target game import or model-driven authoring measured."
+}

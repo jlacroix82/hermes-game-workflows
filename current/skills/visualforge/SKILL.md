@@ -27,6 +27,7 @@ State what to preserve/change, target display size and the criteria relevant to 
 | Reference fidelity, target-size/geometry/pixel review | [Reference/target review](references/reference-and-target-review.md) |
 | Iterating on a live editor scene, reusable prop, or atmosphere | [Editor scene iterations](references/editor-scene-iterations.md) for original briefs and matched capture criteria |
 | Code-authored Three.js assets for Godot | [Three.js transfer](references/threejs-godot-assets.md); [observed bridge lessons](references/observed-bridge-lessons.md) for its qualified failure modes |
+| Dimensioned static props, modular fixtures and rigid assemblies | [Sculta prop workflow](references/sculta-props.md) |
 | Fixed-camera sprite families and scale | [Authored sprite library](references/authored-sprite-library.md) |
 | Editable Klad pixel art or sprite-sheet animation | [Klad editing and animation](references/klad-pixel-animation.md) |
 | Directional sprites, 2D animation, terrain variants or 2D material families | [2D asset production](references/2d-asset-production.md) |
