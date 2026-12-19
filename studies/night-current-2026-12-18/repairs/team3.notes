@@ -1,0 +1,1 @@
+Only patch drive.js. Tests show left/right -8/+8 must clamp -7/+7. Replace EVERY Math.max(-8, Math.min(8, s.x)) with Math.max(-7, Math.min(7, s.x)). Ensure steerInput * dt has no extra multiplier. Change nothing else. Read file first.

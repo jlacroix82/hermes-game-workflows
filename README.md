@@ -2,7 +2,7 @@
 
 # Hermes Game Workflows
 
-Three reusable skills and a small evidence toolkit for developing, testing, packaging and marketing games with Hermes. Turn real failures into narrow, evaluated workflow improvements while preserving the last accepted version.
+Seven current skills and a small evidence toolkit for developing, testing, packaging and marketing games with Hermes. Turn real failures into narrow, evaluated workflow improvements while preserving the last accepted version.
 
 **Status: toolkit 0.1.0 alpha; skills 1.9.0 candidate.** Public publication and license selection remain pending. This is an independent downstream project, not an official Nous Research or Godot product.
 
@@ -48,7 +48,7 @@ The bundled example is intentionally geometry-only. This is an actual Godot wind
 
 ## Install the skills in Hermes
 
-This checkout installs the six skills listed in [Start here](START-HERE.md). Have a working Hermes installation and choose the intended **profile home**, not its `skills` subdirectory. Inspect the read-only plan first:
+This checkout installs the seven skills listed in [Start here](START-HERE.md). Have a working Hermes installation and choose the intended **profile home**, not its `skills` subdirectory. Inspect the read-only plan first:
 
 ```text
 game-workflows install --profile /absolute/path/to/hermes-profile
@@ -127,3 +127,10 @@ This is a bounded process for the active task. It does not create an unattended 
 ## License and publication
 
 A license has not yet been selected for this candidate. Do not assume the upstream Hermes/Godot licenses apply to this repository or redistribute it as an approved open-source release. The owner must resolve licensing, repository identity and confidential reporting before public launch. Third-party tools and generated game assets have their own rights and terms.
+
+## Private game trials
+
+- [Night Current](studies/night-current-2026-12-18/) compares a single author with three specialists. [Video](studies/night-current-2026-12-18/Night-Current.mp4) and [playable ZIP](studies/night-current-2026-12-18/Night-Current.zip). Both repaired versions passed ten checks. The reviewer chose the left side in both orders, so the result is inconclusive. The first-pass folders contain the raw modules. The repairs folder records directed prompts. The ZIP contains the final games.
+- [Lumen Drift](studies/lumen-drift-2026-12-16/) compares unguided and GameFeelings-guided Godot builds. [Original pair](studies/lumen-drift-2026-12-16/comparison.mp4), [timing correction](studies/lumen-drift-2026-12-16/rechecked.mp4) and [source and evidence](studies/lumen-drift-2026-12-16/Lumen-Drift.zip). The follow-up corrects a half-second visual lead. Repair histories differed.
+
+Keep trials private. Review generated code and assets separately before distributing any example.

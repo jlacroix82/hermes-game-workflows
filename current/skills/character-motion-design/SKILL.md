@@ -95,3 +95,11 @@ and clip contracts, controller/animation interfaces, test-space inputs, exact
 receipts and unresolved gates. Separate static inventory, import, mechanical
 fixtures, animated/rendered review, target-device input and human feel. A request
 for advice does not authorize rebuilding the game, acquiring assets or publishing.
+
+## Replay verification
+
+For playable motion, use deterministic replay with a fixed clock and recorded input. Compare three launches for contact events, lock state and final transform within a stated tolerance. Inspect rendered motion separately.
+
+## Video motion review
+
+During steering reviews, measure maximum adjacent pose change, position overshoot and time to settle after a reversal. Record the camera separately. Exercise an interrupted turn then reset every stateful filter, pose and camera offset. Choose thresholds from the game's movement scale and actual input timing. Ship bank limits are not general humanoid animation targets.

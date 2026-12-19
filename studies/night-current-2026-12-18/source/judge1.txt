@@ -1,0 +1,10 @@
+MP4 attached 574c67dae390e343a4d7fcf336d0b487111f8e502a6ac4155b92ac5a9d440485
+Left.
+
+Visible defects:
+*  Disappearing scenery is most severe on the Right (green structures abruptly vanish between frames).
+*  Vehicles frequently clip through terrain/buildings on both sides, but more frequent on Right.
+*  Inconsistent road markings and lane width flickering across both replays.
+
+Speed/Art/Readability: Left has better parallax for speed perception, cleaner visual hierarchy, and less clipping interference around the vehicles despite shared technical glitches.
+

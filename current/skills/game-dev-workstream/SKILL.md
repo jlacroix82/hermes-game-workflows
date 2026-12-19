@@ -43,8 +43,40 @@ For a restricted author phase, a link is not delivered context: have the coordin
 
 ## Implement and accept the requested change
 
+For every playable change, make deterministic replay part of acceptance.
+Freeze the seed, inputs, starting state, build and clock. Exercise the real
+input handler, assert meaningful transitions including failure and restart,
+then compare three independent runs using game-pipeline-builder's replay
+trials and check_trace.py. Preserve failed traces. Record any unsupported
+surface explicitly and test the deterministic simulation boundary separately.
+Also inspect a rendered frame and verify the packaged build when applicable.
+
 Give delegated work explicit file ownership and one integrating coordinator. Choose proportional time/call/retry limits and preserve raw failed attempts. Use actual feedback to change a hypothesis; no endless improvement loop or implicit scheduler. Keep previews pure and player actions single-commit. Do not hide presentation defects by shrinking approved portraits or reading sizes.
 
 Honor the current host policy and suspension markers before any engine, import, export, browser-game or graphical operation. Headless/offscreen work still consumes resources. Use only authorized hosts, serialize engine/game processes, isolate synthetic profiles, enforce timeouts and close only owned processes. A suspended local host is not resumed by another wrapper, VM/container or an old permission record.
 
 Validate behavior through the appropriate actual flow and inspect real rendered/audio outputs for perceptual claims. Distinguish game, fixture, runner and missing-capability failures. Keep source-ready, exact-package verification, real device/provider acceptance and human enjoyment separate; unperformed gates remain pending. A later skill revision or coordinator repair does not retroactively accept an earlier model result. Deliver the requested usable artifact, its exact evidence and the next concrete unresolved gate; preserve prior releases, sources and recovery records.
+
+## Aurora Relay verification
+
+For a self-repair trial, freeze the starting project, asset hashes, brief and independently authored input fixture. Branch before any coordinator fixes. Give the model diagnostics and observed symptoms. Request a minimal patch, rerun all earlier checks and retain each failed snapshot. Separate compile recovery, behavioral recovery and visual acceptance. Report the number of attempts and any human or coordinator guidance. Avoid source line caps that reward invalid compression or placeholder features.
+
+Keep the last passing snapshot. If two consecutive spatial repairs regress parsing, stop editing the broken branch. Rebase the next attempt on that snapshot, reduce the scope and label any coordinator intervention. Always revalidate a file after a failed patch tool call because earlier edits may already have landed.
+
+## Rendered feedback loop
+
+For visual iteration on a local multimodal model, isolate the project and private profile. Verify the local image endpoint and native routing first. Start with a separate no-file critique using Hermes chat --image on a contact sheet. Ask for visible sector names, counters and prompts before suggestions. Reject a failed image receipt even when routing logs say native. Give the same sheet and verified critique to the editor with a narrow file scope and bounded turns. Preserve the diff, exit code and evidence after every pass. Stop repeated edits that only change comments or swap axes. Avoid treating a summary as proof.
+
+## Video motion review
+
+Preserve a clean, passing baseline. Send one short native clip and a measured symptom to the local editor. Isolate motion tuning from effect creation. If a broad edit fails twice, start a fresh copy with one function in scope. Require real engine tests after every attempt even when the editor says it succeeded. Save rejected attempts, hints, model identity and before/after footage.
+
+## Reference comparisons
+
+Use game-reference-intelligence during concept research and before committing visual or interaction changes. Define one player question and a measurable acceptance test. Use generic queries only with an authenticated GameFeelings connection. Keep project footage local. If unavailable, use authorized local clips and label the evidence internal. Give the reviewer anonymized playback, keep the order key private, verify its claims and retain unsuccessful trials.
+
+## Readability under motion
+
+Compare at the intended display size. Try a distinct silhouette and a stable player marker when the avatar gets lost. Separate rewards and hazards by shape as well as color. Keep impact text anchored near the contact point, and retain visible life and progress cues. Check that warnings describe the upcoming encounter only. Never trade accurate contact timing for stronger visual emphasis.
+
+For a moving pickup, leave its lane empty on purpose. Track the center through the player's height in decoded frames, then compare the crossing with the score or damage event. Use game-pipeline-builder/scripts/cue_crossing.py TRACK.json TARGET_Y EVENT_FRAME FPS TOLERANCE_FRAMES with consecutive [frame,y] pairs for a single unoccluded monotonic pass. Negative offsets mean early arrival. Report disappearance before contact separately and avoid extrapolating missing frames. Preserve the original pair and label any subsequent tuning as a follow-up.

@@ -40,3 +40,7 @@ For structured-copy repair, keep already valid fields frozen, run the exact assi
 Honor current capture/engine/browser policies, suspension, host authorization, private profiles and bounded owned cleanup. Do not run a local engine, headless export or offscreen browser game while suspended, or bypass it using another runner/VM/container. Prepare source/shot plans or use authorized existing captures when fresh execution is unavailable.
 
 Inspect actual exports at player/thumbnail size and audition/play back media when perceptual acceptance is claimed. Reconcile copy, controls, rights and CTA destinations with the current build. Separate prepared masters, rendered review, package export, authorized destination readback, real runtime/device acceptance and measured audience results. Preserve the authorized audience; posting, messaging, keys, spending and publication remain separate actions. Report the requested artifacts, exact evidence, pending gates and one bounded next decision; do not promise virality or infer sales from page views.
+
+## Replay verification
+
+For gameplay capture, use deterministic replay of a verified route. Keep the build hash, input sequence and capture ticks with the footage. Validate the route on three launches before recapturing and label staged footage.

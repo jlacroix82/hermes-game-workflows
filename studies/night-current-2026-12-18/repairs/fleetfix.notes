@@ -1,0 +1,1 @@
+You are the car specialist. Patch fleet.js ONLY. Runtime cockhip undefined, correct to cockpit. dt undefined: replace rival motion loop body by rivals[i].position.set(s.rivals[i].x,0,s.rivals[i].z); do NOT simulate speed. Ensure no other errors, change nothing else.

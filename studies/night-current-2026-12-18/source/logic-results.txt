@@ -1,0 +1,4 @@
+solo0 {"clock":0,"cap":90,"steer":-7,"relative":-35.422222222222224,"contact":0}
+team {"clock":1.0000000000000013,"cap":65,"steer":-8,"relative":-35.425,"contact":2}
+solo3 {"clock":1.0000000000000013,"cap":65,"steer":-7,"relative":-34.576388888888886,"contact":1.4833333333333334}
+team3 {"clock":1.0000000000000013,"cap":65,"steer":-7,"relative":-34.575,"contact":2}

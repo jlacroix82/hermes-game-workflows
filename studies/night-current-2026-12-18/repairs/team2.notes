@@ -1,0 +1,1 @@
+You are city.js specialist. Fix runtime dashes undefined with a single patch: replace const movers = lanes.concat(dashes, buildings, signs); with const movers = scene.children.filter(o=>Number.isFinite(o.userData.initialZ) && !lanes.includes(o)); Leave long lanes static. No other edits. Only city.js.

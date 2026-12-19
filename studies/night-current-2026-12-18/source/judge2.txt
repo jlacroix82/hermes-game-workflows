@@ -1,0 +1,11 @@
+MP4 attached a827570c0810ab1891ec7bb393879e9b7764df0c5e05048fdeade4d5306ef92a
+LEFT.
+
+Speed: tighter lane lines + denser neon blocks create stronger parallax; road markings stream faster on the left.
+
+Art direction: more vivid color variety and sharper lighting contrast; left buildings have better separation from sky.
+
+Readability: pink car pops cleanly against teal/magenta skyline; white dashed lane markers are high-contrast.
+
+Defects: occasional background pop-in at far edges; right-side distant buildings flicker slightly when camera turns (0:04–0:06).
+

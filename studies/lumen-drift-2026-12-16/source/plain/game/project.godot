@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="Lumen Drift"
+run/main_scene="res://main.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+[rendering]
+anti_aliasing/quality/msaa_2d=2
