@@ -80,3 +80,7 @@ Use game-reference-intelligence during concept research and before committing vi
 Compare at the intended display size. Try a distinct silhouette and a stable player marker when the avatar gets lost. Separate rewards and hazards by shape as well as color. Keep impact text anchored near the contact point, and retain visible life and progress cues. Check that warnings describe the upcoming encounter only. Never trade accurate contact timing for stronger visual emphasis.
 
 For a moving pickup, leave its lane empty on purpose. Track the center through the player's height in decoded frames, then compare the crossing with the score or damage event. Use game-pipeline-builder/scripts/cue_crossing.py TRACK.json TARGET_Y EVENT_FRAME FPS TOLERANCE_FRAMES with consecutive [frame,y] pairs for a single unoccluded monotonic pass. Negative offsets mean early arrival. Report disappearance before contact separately and avoid extrapolating missing frames. Preserve the original pair and label any subsequent tuning as a follow-up.
+
+## Pier 07 integration checks
+
+For rapid Godot trials use the Pier 07 example in game-pipeline-builder. Reuse a process for scene resets and record its PID. Restart for changed scripts and imports. Use a fresh private mailbox with one writer. Keep interactive previews time-limited behind a loopback tunnel and separate from deterministic runs.

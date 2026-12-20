@@ -103,3 +103,7 @@ For playable motion, use deterministic replay with a fixed clock and recorded in
 ## Video motion review
 
 During steering reviews, measure maximum adjacent pose change, position overshoot and time to settle after a reversal. Record the camera separately. Exercise an interrupted turn then reset every stateful filter, pose and camera offset. Choose thresholds from the game's movement scale and actual input timing. Ship bank limits are not general humanoid animation targets.
+
+## Pier 07 integration checks
+
+For a compact procedural rig, test two known motion inputs against one joint map. Compare exported joint names and rotation channel data, then check bone count and clip names in the imported scene. Inspect actual playback for sliding or detached parts. State the supported axes and skeleton. See the Pier 07 courier and assets_check.py in game-pipeline-builder.

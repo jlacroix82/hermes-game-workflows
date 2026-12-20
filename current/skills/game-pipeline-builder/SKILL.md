@@ -93,3 +93,7 @@ Use scripts/viewport_labels.gd with a fixed-size test viewport after layout sett
 For timed gates check the tick before, at and after each arrival, including the first and last. Resolve one event against the player's lane at the scheduled tick. Derive visible positions from that clock, including the first spawn when the loop increments before spawning. Remove expired objects in every lane. Include an intentional miss in a winning route, a fatal route, restart and a mid-run reset. Corrupt one input to verify the oracle rejects it.
 
 Fail on runtime drawing diagnostics even when all state rows match. In Godot 4 check float remainder with fmod, ThemeDB.fallback_font when no theme exists, dictionary keys on first draw, and duplicate functions after patches. Inspect actual event frames for missing or early signals, stale hazards and misleading perfect-run text. A matching score trace alone cannot catch these defects.
+
+## Pier 07 integration checks
+
+Use [Pier 07](scripts/pier07/README.md) for a bounded Linux GPU integration check. Run from the agent environment as well as a shell. Isolate Blender from inherited Python paths, inspect actual exported channels, then check the engine import, runtime log, browser console and relay stderr. Preserve failure receipts even when a later attempt passes.

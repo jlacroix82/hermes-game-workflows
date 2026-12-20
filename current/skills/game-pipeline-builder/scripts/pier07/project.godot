@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Pier 07"
+run/main_scene="res://pier.tscn"
+run/max_fps=60
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="mobile"

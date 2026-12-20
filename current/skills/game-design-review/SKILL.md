@@ -58,3 +58,7 @@ Validate every claimed timestamp against actual clip duration. Reject unsupporte
 ## Reference comparisons
 
 Use game-reference-intelligence during concept research and before committing visual or interaction changes. Define one player question and a measurable acceptance test. Use generic queries only with an authenticated GameFeelings connection. Keep project footage local. If unavailable, use authorized local clips and label the evidence internal. Give the reviewer anonymized playback, keep the order key private, verify its claims and retain unsuccessful trials.
+
+## Pier 07 integration checks
+
+Pair a successful route with a blocked route. Check speed on diagonals, boundary clamps, collision feedback, terminal input and restart. For streamed play, use browser input and confirm the authoritative position changed. Check disconnect diagnostics. Track physical device feel separately from loopback control. See Pier 07 in game-pipeline-builder.

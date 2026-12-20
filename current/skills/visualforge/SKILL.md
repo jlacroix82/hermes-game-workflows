@@ -78,3 +78,7 @@ For imported props verify the active runtime material on nested MeshInstance3D s
 ## Reference comparisons
 
 Use game-reference-intelligence during concept research and before committing visual or interaction changes. Define one player question and a measurable acceptance test. Use generic queries only with an authenticated GameFeelings connection. Keep project footage local. If unavailable, use authorized local clips and label the evidence internal. Give the reviewer anonymized playback, keep the order key private, verify its claims and retain unsuccessful trials.
+
+## Pier 07 integration checks
+
+Test the actual scenery generator over a seed sweep, including repeated seeds and distinct output checks. Intersect full mesh bounds with reserved player space, then review the camera foreground in motion. Keep decorative meshes separate from collision geometry. Pier 07 in game-pipeline-builder provides a 32-seed example.

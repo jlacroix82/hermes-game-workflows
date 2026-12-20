@@ -1,10 +1,12 @@
-**For the current private toolkit and LLM handoff, see [Start here](START-HERE.md).**
+**For the current toolkit and LLM handoff, see [Start here](START-HERE.md).**
 
 # Hermes Game Workflows
 
+[Pier 07](current/skills/game-pipeline-builder/scripts/pier07/README.md) runs a local Godot trial with an animated Blender courier, seeded harbor, collision checks, same-process replay and a private browser preview.
+
 Seven current skills and a small evidence toolkit for developing, testing, packaging and marketing games with Hermes. Turn real failures into narrow, evaluated workflow improvements while preserving the last accepted version.
 
-**Status: toolkit 0.1.0 alpha; skills 1.9.0 candidate.** Public publication and license selection remain pending. This is an independent downstream project, not an official Nous Research or Godot product.
+**Status: toolkit 0.1.0 alpha; skills 1.9.0 candidate.** License selection remains pending. This is an independent downstream project, not an official Nous Research or Godot product.
 
 ## What you can do
 
